@@ -1,0 +1,120 @@
+{
+  "id": "mova_card_pipeline",
+  "version": "1.0",
+  "steps": [
+    {
+      "id": "reference_link_discovery",
+      "type": "AUTO",
+      "status": "implemented",
+      "package": "packages/reference-discovery",
+      "input": [
+        "business_identity"
+      ],
+      "output": [
+        "references/reference-links.json",
+        "references/link.md"
+      ]
+    },
+    {
+      "id": "reference_review",
+      "type": "HUMAN_GATE",
+      "status": "manual",
+      "package": null,
+      "input": [
+        "references/reference-links.json"
+      ],
+      "output": [
+        "approved_reference_set"
+      ]
+    },
+    {
+      "id": "reference_photo_classification",
+      "type": "HUMAN_GATE",
+      "status": "manual",
+      "package": null,
+      "input": [
+        "reference_photos"
+      ],
+      "output": [
+        "classified_reference_photos"
+      ]
+    },
+    {
+      "id": "mova_card_build",
+      "type": "AUTO",
+      "status": "planned",
+      "package": "packages/card-builder",
+      "input": [
+        "approved_reference_set",
+        "classified_reference_photos"
+      ],
+      "output": [
+        "mova-card.json"
+      ]
+    },
+    {
+      "id": "mova_card_validation",
+      "type": "VERIFY",
+      "status": "implemented",
+      "package": "packages/card-registry",
+      "input": [
+        "mova-card.json"
+      ],
+      "output": [
+        "validation_result"
+      ]
+    },
+    {
+      "id": "cloudflare_page_generation",
+      "type": "AUTO",
+      "status": "implemented",
+      "package": "packages/page-generator",
+      "input": [
+        "mova-card.json",
+        "classified_reference_photos",
+        "references/link.md"
+      ],
+      "output": [
+        "public/"
+      ]
+    },
+    {
+      "id": "page_validation",
+      "type": "VERIFY",
+      "status": "partial",
+      "package": "packages/page-generator",
+      "input": [
+        "public/"
+      ],
+      "output": [
+        "page_validation_result"
+      ]
+    },
+    {
+      "id": "cloudflare_deployment",
+      "type": "AUTO",
+      "status": "planned",
+      "package": "packages/cloudflare-deploy",
+      "input": [
+        "public/"
+      ],
+      "output": [
+        "deployment_url"
+      ]
+    },
+    {
+      "id": "evidence_recording",
+      "type": "AUTO",
+      "status": "planned",
+      "package": null,
+      "input": [
+        "validation_result",
+        "deployment_url",
+        "commit_hash"
+      ],
+      "output": [
+        "evidence_record"
+      ]
+    }
+  ]
+}

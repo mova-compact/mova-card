@@ -677,14 +677,7 @@ export function renderRobotsTxt(baseUrl: string): string {
 
 export function renderSitemapXml(baseUrl: string): string {
   const normalizedBaseUrl = baseUrl.replace(/\/$/, "");
-  const paths = [
-    "/",
-    "/mova-card.json",
-    "/jsonld.json",
-    "/openapi.yaml",
-    "/ai-discovery.json",
-    "/.well-known/mova-card.json"
-  ];
+  const paths = ["/"];
 
   const urls = paths
     .map((pathName) => `  <url>\n    <loc>${escapeHtml(`${normalizedBaseUrl}${pathName === "/" ? "/" : pathName}`)}</loc>\n  </url>`)

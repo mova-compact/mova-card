@@ -3,19 +3,4 @@
   <url>
     <loc>https://cut-or-die.pages.dev/</loc>
   </url>
-  <url>
-    <loc>https://cut-or-die.pages.dev/mova-card.json</loc>
-  </url>
-  <url>
-    <loc>https://cut-or-die.pages.dev/jsonld.json</loc>
-  </url>
-  <url>
-    <loc>https://cut-or-die.pages.dev/openapi.yaml</loc>
-  </url>
-  <url>
-    <loc>https://cut-or-die.pages.dev/ai-discovery.json</loc>
-  </url>
-  <url>
-    <loc>https://cut-or-die.pages.dev/.well-known/mova-card.json</loc>
-  </url>
 </urlset>

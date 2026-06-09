@@ -1,0 +1,6 @@
+name = "mova-card-runtime"
+main = "src/index.ts"
+compatibility_date = "2026-06-09"
+
+[vars]
+MOVA_CARD_VERSION = "1.0"

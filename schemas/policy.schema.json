@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://mova.cards/schemas/policy.schema.json",
+  "title": "MOVA Card Policy",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["action", "rules"],
+  "properties": {
+    "action": { "type": "string" },
+    "rules": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "requiresUserConfirmation": { "type": "boolean" },
+        "requiresContactInformation": { "type": "boolean" },
+        "requiresKnownBookingId": { "type": "boolean" },
+        "destructive": { "type": "boolean" },
+        "paymentAllowed": { "type": "boolean" }
+      }
+    }
+  }
+}

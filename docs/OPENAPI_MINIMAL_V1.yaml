@@ -1,0 +1,36 @@
+openapi: 3.0.3
+info:
+  title: MOVA Card Business Action API
+  version: 1.0.0
+  description: Minimal HTTP API for MOVA Card public business actions.
+servers:
+  - url: https://example.mova.cards/api
+paths:
+  /services:
+    get:
+      operationId: listServices
+      summary: List public services from the MOVA Card
+      responses:
+        '200':
+          description: Services returned.
+  /booking-requests:
+    post:
+      operationId: createBookingRequest
+      summary: Create booking request for administrator confirmation
+      description: Creates a pending request. Does not create a confirmed booking until the administrator confirms it.
+      responses:
+        '202':
+          description: Request accepted and pending administrator confirmation.
+  /booking-requests/{requestId}:
+    get:
+      operationId: getBookingRequestStatus
+      summary: Get booking request status
+      parameters:
+        - name: requestId
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Status returned.

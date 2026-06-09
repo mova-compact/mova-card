@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://mova.cards/schemas/action.schema.json",
+  "title": "MOVA Card Action",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["type", "mode"],
+  "properties": {
+    "type": {
+      "type": "string",
+      "enum": [
+        "booking_request",
+        "table_reservation",
+        "buy_ticket",
+        "open_purchase_link",
+        "contact_admin",
+        "info_lookup"
+      ]
+    },
+    "mode": {
+      "type": "string",
+      "enum": ["DIRECT_API", "ADMIN_CONFIRM", "DEEP_LINK", "INFO_ONLY"]
+    },
+    "requiresUserConfirmation": { "type": "boolean", "default": true },
+    "channel": { "type": "string" },
+    "endpoint": { "type": "string" },
+    "urlTemplate": { "type": "string" },
+    "description": { "type": "string" }
+  }
+}

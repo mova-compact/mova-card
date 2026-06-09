@@ -1,0 +1,75 @@
+{
+  "schema": "mova-card",
+  "version": "1.0",
+  "business": {
+    "id": "barber_example_gdansk_001",
+    "name": "Example Barber Gdansk",
+    "category": "barbershop",
+    "location": {
+      "country": "PL",
+      "city": "Gdansk",
+      "address": "Example Street 10"
+    },
+    "languages": ["pl", "ru", "en"]
+  },
+  "services": [
+    {
+      "id": "haircut_men",
+      "name": "Men's haircut",
+      "description": "Classic men's haircut.",
+      "durationMinutes": 45,
+      "price": { "amount": 80, "currency": "PLN" },
+      "active": true
+    },
+    {
+      "id": "beard_trim",
+      "name": "Beard trim",
+      "description": "Beard shaping and trim.",
+      "durationMinutes": 30,
+      "price": { "amount": 50, "currency": "PLN" },
+      "active": true
+    }
+  ],
+  "actions": [
+    {
+      "type": "booking_request",
+      "mode": "ADMIN_CONFIRM",
+      "requiresUserConfirmation": true,
+      "channel": "telegram_admin",
+      "description": "Create a booking request and send it to the business administrator for confirmation."
+    },
+    {
+      "type": "info_lookup",
+      "mode": "INFO_ONLY",
+      "requiresUserConfirmation": false,
+      "description": "Use card data to answer factual questions about services, prices, and location."
+    }
+  ],
+  "policies": [
+    {
+      "action": "booking_request",
+      "rules": {
+        "requiresUserConfirmation": true,
+        "requiresContactInformation": true,
+        "destructive": false,
+        "paymentAllowed": false
+      }
+    }
+  ],
+  "links": {
+    "website": "https://barber-example.mova.cards",
+    "googleMaps": "https://maps.google.com/?q=Example+Barber+Gdansk",
+    "booksy": "https://booksy.com/example",
+    "openapi": "https://barber-example.mova.cards/openapi.yaml",
+    "movaCard": "https://barber-example.mova.cards/mova-card.json"
+  },
+  "trust": {
+    "verified": true,
+    "verifiedBy": "mova",
+    "lastCheckedAt": "2026-06-09T00:00:00+02:00"
+  },
+  "metadata": {
+    "mvpMode": true,
+    "primaryActionMode": "ADMIN_CONFIRM"
+  }
+}

@@ -1,0 +1,12 @@
+node_modules/
+.npm-cache/
+.corepack/
+dist/
+.wrangler/
+.dev.vars
+.env
+.env.*
+.DS_Store
+coverage/
+package-lock.json
+*.log

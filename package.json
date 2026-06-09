@@ -1,0 +1,16 @@
+{
+  "name": "mova-card-starter",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@10.11.1",
+  "scripts": {
+    "check": "pnpm -r check",
+    "validate:example": "node packages/card-registry/src/validate-example.mjs"
+  },
+  "devDependencies": {
+    "ajv": "^8.17.1",
+    "ajv-formats": "^3.0.1",
+    "typescript": "^5.8.3"
+  }
+}

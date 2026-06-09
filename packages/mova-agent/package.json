@@ -1,0 +1,11 @@
+{
+  "name": "@mova-card/mova-agent",
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "check": "tsc -p tsconfig.json"
+  },
+  "dependencies": {
+    "@mova-card/shared": "workspace:*"
+  }
+}

@@ -6,7 +6,9 @@
   "packageManager": "pnpm@10.11.1",
   "scripts": {
     "build:page-generator": "tsc -p packages/page-generator/tsconfig.json",
+    "build:reference-discovery": "tsc -p packages/reference-discovery/tsconfig.json",
     "check": "pnpm -r check",
+    "discover:cut-or-die": "node packages/reference-discovery/dist/discover.js --name \"Cut or Die Barbershop\" --category \"barbershop\" --country \"PL\" --city \"Pruszcz Gdański\" --address \"Bajki 13/71, 83-010\" --out references",
     "generate:page:cut-or-die": "node packages/page-generator/dist/generate-page.js examples/cut_or_die/mova-card.json references examples/cut_or_die/page/public",
     "validate:example": "node packages/card-registry/src/validate-example.mjs"
   },

@@ -1,0 +1,84 @@
+{
+  "business": {
+    "name": "Cut or Die Barbershop",
+    "category": "barbershop",
+    "country": "PL",
+    "city": "Pruszcz Gdański",
+    "address": "Bajki 13/71, 83-010"
+  },
+  "querySet": [
+    "\"Cut or Die Barbershop\" \"Pruszcz Gdański\"",
+    "\"Cut or Die Barbershop\" \"Bajki 13/71, 83-010\"",
+    "\"Cut or Die Barbershop\" Booksy",
+    "\"Cut or Die Barbershop\" Fresha",
+    "\"Cut or Die Barbershop\" Instagram",
+    "\"Cut or Die Barbershop\" Facebook",
+    "\"Cut or Die Barbershop\" Google Maps",
+    "\"Cut or Die Barbershop\" opinie",
+    "\"Cut or Die Barbershop\" cennik",
+    "\"Cut or Die Barbershop\" rezerwacja",
+    "\"Cut or Die Barbershop\" \"barbershop\"",
+    "\"Cut or Die Barbershop\" \"godziny otwarcia\"",
+    "\"Cut or Die Barbershop\" \"adres\"",
+    "\"Cut or Die Barbershop\" \"Straszyn\""
+  ],
+  "links": [
+    {
+      "url": "https://booksy.com/pl-pl/196062_cut-or-die-barbershop_barber-shop_21808_straszyn#ba_s=seo",
+      "type": "booking_platform",
+      "platform": "Booksy",
+      "confidence": "high",
+      "status": "candidate",
+      "evidence": [
+        "platform match: Booksy",
+        "business name slug match"
+      ],
+      "notes": "Seed/manual mode classification from known public link."
+    },
+    {
+      "url": "https://www.facebook.com/cutordiebarbershop/",
+      "type": "social_profile",
+      "platform": "Facebook",
+      "confidence": "high",
+      "status": "candidate",
+      "evidence": [
+        "platform match: Facebook",
+        "business name slug match"
+      ],
+      "notes": "Seed/manual mode classification from known public link."
+    },
+    {
+      "url": "https://www.instagram.com/cut_or_die_barbershop/",
+      "type": "social_profile",
+      "platform": "Instagram",
+      "confidence": "high",
+      "status": "candidate",
+      "evidence": [
+        "platform match: Instagram",
+        "business name slug match"
+      ],
+      "notes": "Seed/manual mode classification from known public link."
+    },
+    {
+      "url": "https://share.google/T0hVbtTblelB3leA1",
+      "type": "google_maps",
+      "platform": "Google Maps",
+      "confidence": "high",
+      "status": "candidate",
+      "evidence": [
+        "platform match: Google Maps",
+        "user-provided public maps link"
+      ],
+      "notes": "Seed/manual mode classification from known public link."
+    }
+  ],
+  "conflicts": [],
+  "notFound": [
+    "Official website",
+    "Fresha",
+    "TikTok",
+    "YouTube",
+    "LinkedIn"
+  ],
+  "generatedAt": "2026-06-09T08:19:37.635Z"
+}

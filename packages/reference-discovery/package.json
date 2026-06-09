@@ -1,0 +1,8 @@
+{
+  "name": "@mova-card/reference-discovery",
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "check": "tsc -p tsconfig.json"
+  }
+}

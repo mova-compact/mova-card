@@ -1,0 +1,9 @@
+{
+  "name": "@mova-card/google-verification",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "check": "tsc -p tsconfig.json"
+  }
+}

@@ -5,6 +5,7 @@
   "type": "module",
   "packageManager": "pnpm@10.11.1",
   "scripts": {
+    "build:google-verification": "tsc -p packages/google-verification/tsconfig.json",
     "build:visibility-check": "tsc -p packages/visibility-check/tsconfig.json",
     "build:page-generator": "tsc -p packages/page-generator/tsconfig.json",
     "build:reference-discovery": "tsc -p packages/reference-discovery/tsconfig.json",
@@ -16,6 +17,7 @@
     "validate:example": "node packages/card-registry/src/validate-example.mjs"
   },
   "devDependencies": {
+    "@types/node": "^24.0.1",
     "ajv": "^8.17.1",
     "ajv-formats": "^3.0.1",
     "typescript": "^5.8.3"

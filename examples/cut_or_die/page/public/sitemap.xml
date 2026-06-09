@@ -1,21 +1,21 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://mova-card-cut-or-die.pages.dev/</loc>
+    <loc>https://cut-or-die.pages.dev/</loc>
   </url>
   <url>
-    <loc>https://mova-card-cut-or-die.pages.dev/mova-card.json</loc>
+    <loc>https://cut-or-die.pages.dev/mova-card.json</loc>
   </url>
   <url>
-    <loc>https://mova-card-cut-or-die.pages.dev/jsonld.json</loc>
+    <loc>https://cut-or-die.pages.dev/jsonld.json</loc>
   </url>
   <url>
-    <loc>https://mova-card-cut-or-die.pages.dev/openapi.yaml</loc>
+    <loc>https://cut-or-die.pages.dev/openapi.yaml</loc>
   </url>
   <url>
-    <loc>https://mova-card-cut-or-die.pages.dev/ai-discovery.json</loc>
+    <loc>https://cut-or-die.pages.dev/ai-discovery.json</loc>
   </url>
   <url>
-    <loc>https://mova-card-cut-or-die.pages.dev/.well-known/mova-card.json</loc>
+    <loc>https://cut-or-die.pages.dev/.well-known/mova-card.json</loc>
   </url>
 </urlset>

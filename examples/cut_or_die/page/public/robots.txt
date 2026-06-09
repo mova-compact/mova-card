@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://mova-card-cut-or-die.pages.dev/sitemap.xml
+Sitemap: https://cut-or-die.pages.dev/sitemap.xml

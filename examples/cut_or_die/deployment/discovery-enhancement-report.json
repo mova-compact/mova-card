@@ -1,11 +1,11 @@
 {
-  "deploymentUrl": "https://mova-card-cut-or-die.pages.dev/",
-  "canonicalUrl": "https://mova-card-cut-or-die.pages.dev/",
+  "deploymentUrl": "https://cut-or-die.pages.dev/",
+  "canonicalUrl": "https://cut-or-die.pages.dev/",
   "wellKnownMovaCard": true,
   "aiDiscoveryManifest": true,
   "htmlDiscoveryLinks": true,
   "robotsOpen": true,
   "sitemapUpdated": true,
   "externalProfilesLinked": false,
-  "checkedAt": "2026-06-09T10:42:55.977Z"
+  "checkedAt": "2026-06-09T11:21:25.804Z"
 }

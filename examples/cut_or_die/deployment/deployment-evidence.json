@@ -1,9 +1,9 @@
 {
   "businessId": "cut_or_die_barbershop_pruszcz_gdanski_gmina_001",
-  "projectName": "mova-card-cut-or-die",
-  "deploymentUrl": "https://mova-card-cut-or-die.pages.dev",
-  "deployedAt": "2026-06-09T10:25:35.382Z",
-  "commitHash": "0db6ed3138a3382b139769179f67efd0762939ce",
+  "projectName": "cut-or-die",
+  "deploymentUrl": "https://cut-or-die.pages.dev",
+  "deployedAt": "2026-06-09T11:21:25.804Z",
+  "commitHash": "DIRTY_WORKTREE_DEPLOY_2026-06-09",
   "sourcePublicDir": "examples/cut_or_die/page/public",
   "visibilityMode": "PUBLIC",
   "externalProfilesLinked": false

@@ -20,7 +20,7 @@ For the first Cut Or Die deployment:
 
 ```text
 public dir: examples/cut_or_die/page/public
-project: mova-card-cut-or-die
+project: cut-or-die
 ```
 
 ## Pre-deploy checks
@@ -48,13 +48,13 @@ Also keep package build checks green for:
 Canonical Wrangler command:
 
 ```text
-wrangler pages deploy examples/cut_or_die/page/public --project-name mova-card-cut-or-die
+wrangler pages deploy examples/cut_or_die/page/public --project-name cut-or-die
 ```
 
 If the Pages project does not exist yet, create or confirm the project with the same name:
 
 ```text
-mova-card-cut-or-die
+cut-or-die
 ```
 
 Cloudflare Pages direct upload with Wrangler is the deployment surface for this skill. Cloudflare documents `wrangler pages deploy <DIRECTORY> --project-name=<PROJECT_NAME>` for prebuilt assets. Source: [Cloudflare Pages docs](https://developers.cloudflare.com/pages/how-to/use-direct-upload-with-continuous-integration/).

@@ -2,7 +2,7 @@
 
 ## Deployed URL
 
-- `https://mova-card-cut-or-die.pages.dev`
+- `https://cut-or-die.pages.dev`
 
 ## Checked paths
 
@@ -32,9 +32,10 @@
 
 ## Notes
 
-- Stable public URL remains `https://mova-card-cut-or-die.pages.dev`.
+- Stable public URL is now `https://cut-or-die.pages.dev`.
 - AI discovery enhancement is now live without changing MOVA Card business semantics or visual design.
 - Machine-readable discovery now includes both `/ai-discovery.json` and `/.well-known/mova-card.json`.
+- The earlier `https://mova-card-cut-or-die.pages.dev` deployment is now a legacy residual project, not the intended canonical Pages name.
 
 ## Next recommended step
 

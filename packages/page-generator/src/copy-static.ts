@@ -1,5 +1,6 @@
 import fs from "node:fs";
 import path from "node:path";
+import type { ClassifiedImage, PhotoRole } from "./reference-assets.js";
 
 export type StaticCopyInput = {
   movaCardPath: string;
@@ -7,8 +8,7 @@ export type StaticCopyInput = {
   openapiPath: string;
   referencesDir: string;
   outputDir: string;
-  heroImage: string | null;
-  galleryImages: string[];
+  byRole: Record<PhotoRole, ClassifiedImage[]>;
 };
 
 function ensureDir(dirPath: string): void {
@@ -35,15 +35,19 @@ export function copyStaticArtifacts(input: StaticCopyInput): string[] {
   copyFile(input.jsonldPath, path.join(input.outputDir, "jsonld.json"));
   copyFile(input.openapiPath, path.join(input.outputDir, "openapi.yaml"));
 
-  const imageNames = [input.heroImage, ...input.galleryImages].filter(
-    (value): value is string => Boolean(value)
+  const imageNames = Array.from(
+    new Set(
+      Object.values(input.byRole)
+        .flat()
+        .map((image) => image.relativePath)
+    )
   );
 
-  for (const imageName of imageNames) {
+  for (const imageName of imageNames as string[]) {
     const source = path.join(input.referencesDir, imageName);
-    const destination = path.join(imagesOutputDir, imageName);
+    const destination = path.join(imagesOutputDir, path.basename(imageName));
     copyFile(source, destination);
-    copiedAssets.push(imageName);
+    copiedAssets.push(path.basename(imageName));
   }
 
   return copiedAssets;

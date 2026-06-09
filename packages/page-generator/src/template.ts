@@ -1,14 +1,15 @@
 import type { MovaCard } from "./types.js";
+import type { ClassifiedImage, PhotoRole } from "./reference-assets.js";
 
 export type PageRenderInput = {
   baseUrl: string;
+  byRole: Record<PhotoRole, ClassifiedImage[]>;
   copiedImages: string[];
-  heroImage: string | null;
-  galleryImages: string[];
+  galleryImages: ClassifiedImage[];
   jsonld: string;
   movaCard: MovaCard;
   openapiRelativeUrl: string;
-  selectionNotes: string[];
+  warnings: string[];
 };
 
 type PrimaryAction = {
@@ -82,20 +83,20 @@ function getPrimaryAction(card: MovaCard): PrimaryAction {
   };
 }
 
-function getHeroImagePath(heroImage: string | null): string | null {
-  return heroImage ? `assets/images/${encodeURIComponent(heroImage)}` : null;
+function getImagePath(image: ClassifiedImage | null | undefined): string | null {
+  return image ? `assets/images/${encodeURIComponent(image.fileName)}` : null;
 }
 
-function getGalleryMarkup(galleryImages: string[]): string {
+function getGalleryMarkup(galleryImages: ClassifiedImage[]): string {
   if (galleryImages.length === 0) {
     return `<p class="section-note">Galeria zostanie uzupełniona po dodaniu kolejnych zdjęć referencyjnych.</p>`;
   }
 
   return galleryImages
     .map(
-      (imageName, index) => `
+      (image, index) => `
         <figure class="gallery-card">
-          <img src="assets/images/${encodeURIComponent(imageName)}" alt="Zdjęcie referencyjne ${index + 1} dla Cut or Die Barbershop" loading="lazy">
+          <img src="assets/images/${encodeURIComponent(image.fileName)}" alt="Zdjęcie referencyjne ${index + 1} dla Cut or Die Barbershop" loading="lazy">
         </figure>
       `
     )
@@ -151,10 +152,126 @@ function getServicesMarkup(card: MovaCard): string {
     .join("");
 }
 
-function getSelectionNotesMarkup(selectionNotes: string[]): string {
-  return selectionNotes
-    .map((note) => `<li>${escapeHtml(note)}</li>`)
+function getWarningsMarkup(warnings: string[]): string {
+  return warnings
+    .map((warning) => `<li>${escapeHtml(warning)}</li>`)
     .join("");
+}
+
+function getLocationMarkup(images: ClassifiedImage[], address: string): string {
+  const imageMarkup = images.length > 0
+    ? images
+        .map(
+          (image, index) => `
+            <figure class="gallery-card">
+              <img src="assets/images/${encodeURIComponent(image.fileName)}" alt="Zdjęcie lokalizacji ${index + 1}" loading="lazy">
+            </figure>
+          `
+        )
+        .join("")
+    : `<p class="section-note">Brak jawnie oznaczonych zdjęć lokalizacji.</p>`;
+
+  return `
+    <div class="location-grid">
+      <article class="link-card">
+        <h3>Adres</h3>
+        <p>${escapeHtml(address)}</p>
+      </article>
+      <article class="link-card">
+        <h3>Lokalizacja</h3>
+        <div class="gallery-grid gallery-grid-location">
+          ${imageMarkup}
+        </div>
+      </article>
+    </div>
+  `;
+}
+
+function getTeamMarkup(card: MovaCard, images: ClassifiedImage[]): string {
+  const staff = Array.isArray(card.metadata?.observedStaff)
+    ? card.metadata?.observedStaff.filter((value): value is string => typeof value === "string")
+    : [];
+
+  if (staff.length === 0 || images.length === 0) {
+    return "";
+  }
+
+  return `
+      <section id="team" class="section">
+        <div class="section-panel">
+          <h2>Zespół</h2>
+          <div class="links-grid">
+            <article class="link-card">
+              <h3>Obserwowani barberzy</h3>
+              <ul>
+                ${staff.map((name) => `<li>${escapeHtml(name)}</li>`).join("")}
+              </ul>
+            </article>
+            <article class="link-card">
+              <h3>Zdjęcia zespołu</h3>
+              <div class="gallery-grid gallery-grid-location">
+                ${images
+                  .map(
+                    (image, index) => `
+                      <figure class="gallery-card">
+                        <img src="assets/images/${encodeURIComponent(image.fileName)}" alt="Zdjęcie zespołu ${index + 1}" loading="lazy">
+                      </figure>
+                    `
+                  )
+                  .join("")}
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+  `;
+}
+
+function getReviewsMarkup(card: MovaCard, images: ClassifiedImage[]): string {
+  const rating = card.metadata?.publicRating;
+  if (!rating || typeof rating !== "object") {
+    return "";
+  }
+
+  const ratingRecord = rating as Record<string, unknown>;
+  const value = typeof ratingRecord.value === "number" ? ratingRecord.value : null;
+  const reviewCount = typeof ratingRecord.reviewCount === "number" ? ratingRecord.reviewCount : null;
+  const source = typeof ratingRecord.source === "string" ? ratingRecord.source : null;
+
+  if (value === null || reviewCount === null) {
+    return "";
+  }
+
+  return `
+      <section id="reviews" class="section">
+        <div class="section-panel">
+          <h2>Publiczny rating</h2>
+          <div class="links-grid">
+            <article class="link-card">
+              <h3>Ocena</h3>
+              <p><strong>${escapeHtml(String(value))}</strong> / 5</p>
+              <p class="section-note">${escapeHtml(String(reviewCount))} opinii${source ? ` • źródło: ${escapeHtml(source)}` : ""}</p>
+            </article>
+            ${images.length > 0
+              ? `<article class="link-card">
+              <h3>Materiały review</h3>
+              <div class="gallery-grid gallery-grid-location">
+                ${images
+                  .map(
+                    (image, index) => `
+                      <figure class="gallery-card">
+                        <img src="assets/images/${encodeURIComponent(image.fileName)}" alt="Zdjęcie review ${index + 1}" loading="lazy">
+                      </figure>
+                    `
+                  )
+                  .join("")}
+              </div>
+            </article>`
+              : ""}
+          </div>
+        </div>
+      </section>
+  `;
 }
 
 export function renderStyles(): string {
@@ -461,6 +578,10 @@ img {
   grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 
+.gallery-grid-location {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
 .gallery-card {
   margin: 0;
   overflow: hidden;
@@ -570,10 +691,11 @@ export function renderManifest(card: MovaCard): string {
 
 export function renderIndexHtml(input: PageRenderInput): string {
   const action = getPrimaryAction(input.movaCard);
-  const heroImagePath = getHeroImagePath(input.heroImage);
+  const heroImagePath = getImagePath(input.byRole.hero[0]);
   const title = `${input.movaCard.business.name} | MOVA Card`;
   const description = `Publiczna wizytówka MOVA Card dla ${input.movaCard.business.name}. Usługi, linki i dane odkryciowe wygenerowane z jednego źródła prawdy.`;
   const ogImage = heroImagePath ? `${input.baseUrl.replace(/\/$/, "")}/${heroImagePath}` : "";
+  const address = `${input.movaCard.business.location.address ?? "Brak publicznego adresu"}, ${input.movaCard.business.location.city}, ${input.movaCard.business.location.country}`;
 
   return `<!doctype html>
 <html lang="pl">
@@ -606,6 +728,7 @@ export function renderIndexHtml(input: PageRenderInput): string {
       <nav class="nav-links">
         <a href="#services">Usługi</a>
         <a href="#gallery">Galeria</a>
+        <a href="#location">Lokalizacja</a>
         <a href="#links">Linki</a>
         <a href="#discovery">Discovery</a>
       </nav>
@@ -640,8 +763,8 @@ export function renderIndexHtml(input: PageRenderInput): string {
         </div>
         <div class="hero-media">
           ${heroImagePath
-            ? `<img src="${heroImagePath}" alt="Hero image for ${escapeHtml(input.movaCard.business.name)}">`
-            : `<div class="hero-fallback"><p>Brak hero image w referencjach. Strona używa bezpiecznego fallbacku.</p></div>`}
+            ? `<img src="${heroImagePath}" alt="Hero image for ${escapeHtml(input.movaCard.business.name)}" loading="eager">`
+            : `<div class="hero-fallback"><p>Brak hero image w referencjach.</p></div>`}
         </div>
       </section>
 
@@ -662,12 +785,26 @@ export function renderIndexHtml(input: PageRenderInput): string {
         <div class="section-panel">
           <h2>Referencyjna galeria</h2>
           <p class="section-intro">
-            Układ strony jest prowadzony przez realne materiały referencyjne. W v1 używany jest
-            deterministyczny wybór zdjęć bez pełnej klasyfikacji zawartości.
+            Układ strony jest prowadzony wyłącznie przez jawnie oznaczone role zdjęć.
+            Generator nie zgaduje znaczenia fotografii i pomija materiały <code>unclassified</code>.
           </p>
           <div class="gallery-grid">
             ${getGalleryMarkup(input.galleryImages)}
           </div>
+        </div>
+      </section>
+
+      ${getTeamMarkup(input.movaCard, input.byRole.team)}
+
+      ${getReviewsMarkup(input.movaCard, input.byRole.review)}
+
+      <section id="location" class="section">
+        <div class="section-panel">
+          <h2>Lokalizacja</h2>
+          <p class="section-intro">
+            Sekcja lokalizacji używa wyłącznie jawnie oznaczonych zdjęć roli <code>location</code>.
+          </p>
+          ${getLocationMarkup(input.byRole.location, address)}
         </div>
       </section>
 
@@ -715,9 +852,9 @@ export function renderIndexHtml(input: PageRenderInput): string {
           </div>
           <div class="discovery-grid">
             <article class="discovery-card">
-              <h3>Deterministyczny wybór obrazów</h3>
+              <h3>Warnings generatora</h3>
               <ul class="selection-list">
-                ${getSelectionNotesMarkup(input.selectionNotes)}
+                ${getWarningsMarkup(input.warnings)}
               </ul>
             </article>
           </div>

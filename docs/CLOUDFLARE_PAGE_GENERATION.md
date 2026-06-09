@@ -32,16 +32,47 @@ It does not implement:
 - live scraping
 - dynamic backend
 
-## Visual rule
+## Reference role rule
 
-Reference assets drive the visual language.
+Reference assets drive the visual language, but the generator does not guess photo meaning.
 
-Current v1 uses a deterministic image-selection strategy instead of real image classification:
+Photo role must be assigned by the user through filename or folder structure before generation.
 
-1. Prefer images with `biz-photo` / `booksy` naming for the hero image.
-2. Prefer remaining larger images for the gallery.
-3. Filter tiny files to avoid icons/thumbnails.
-4. Record limitations instead of pretending semantic image understanding exists.
+Supported roles:
+
+- `hero`
+- `location`
+- `interior`
+- `atmosphere`
+- `process`
+- `result`
+- `team`
+- `detail`
+- `review`
+
+Filename examples:
+
+```text
+hero_01.jpg
+location_01.jpg
+interior_01.jpg
+process_01.jpg
+result_01.jpg
+detail_01.jpg
+```
+
+Alternative folder form is also supported:
+
+```text
+references/hero/01.jpg
+references/process/01.jpg
+```
+
+If both folder and filename prefix exist, folder role wins.
+
+Unclassified images are skipped with warnings and are never auto-placed into hero or gallery.
+
+The detailed naming guide is in `docs/REFERENCE_PHOTO_NAMING.md`.
 
 ## Output
 

@@ -68,6 +68,10 @@ function main(): void {
   const jsonld = fs.readFileSync(jsonldPath, "utf8");
   const selectedAssets = selectReferenceAssets(referencesDir);
 
+  for (const warning of selectedAssets.warnings) {
+    console.warn(warning);
+  }
+
   resetOutputDirectory(outputDir);
 
   const copiedImages = copyStaticArtifacts({
@@ -76,8 +80,7 @@ function main(): void {
     openapiPath,
     referencesDir,
     outputDir,
-    heroImage: selectedAssets.heroImage,
-    galleryImages: selectedAssets.galleryImages
+    byRole: selectedAssets.byRole
   });
 
   const baseUrl = getBaseUrl(movaCard);
@@ -87,13 +90,13 @@ function main(): void {
     path.join(outputDir, "index.html"),
     renderIndexHtml({
       baseUrl,
+      byRole: selectedAssets.byRole,
       copiedImages,
-      heroImage: selectedAssets.heroImage,
       galleryImages: selectedAssets.galleryImages,
       jsonld,
       movaCard,
       openapiRelativeUrl: "/openapi.yaml",
-      selectionNotes: selectedAssets.selectionNotes
+      warnings: selectedAssets.warnings
     })
   );
   writeTextFile(path.join(outputDir, "robots.txt"), renderRobotsTxt(baseUrl));

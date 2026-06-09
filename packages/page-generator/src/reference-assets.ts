@@ -1,86 +1,176 @@
 import fs from "node:fs";
 import path from "node:path";
 
-export type SelectedAssets = {
-  heroImage: string | null;
-  galleryImages: string[];
-  selectionNotes: string[];
-};
+export const PHOTO_ROLES = [
+  "hero",
+  "location",
+  "interior",
+  "atmosphere",
+  "process",
+  "result",
+  "team",
+  "detail",
+  "review"
+] as const;
 
-type AssetCandidate = {
+export type PhotoRole = (typeof PHOTO_ROLES)[number];
+
+export type ClassifiedImage = {
   absolutePath: string;
-  name: string;
-  relativeName: string;
-  size: number;
-  priority: number;
+  fileName: string;
+  relativePath: string;
+  role: PhotoRole;
 };
 
-const IMAGE_EXTENSIONS = new Set([".jpg", ".jpeg", ".png", ".webp"]);
+export type SelectedAssets = {
+  byRole: Record<PhotoRole, ClassifiedImage[]>;
+  galleryImages: ClassifiedImage[];
+  unclassifiedImages: string[];
+  warnings: string[];
+};
+
+const IMAGE_EXTENSIONS = new Set([".jpg", ".jpeg", ".png", ".webp", ".avif"]);
+const GALLERY_ROLES: PhotoRole[] = ["interior", "atmosphere", "process", "result", "detail"];
 
 function isImageFile(fileName: string): boolean {
   return IMAGE_EXTENSIONS.has(path.extname(fileName).toLowerCase());
 }
 
-function getPriority(fileName: string): number {
-  const normalized = fileName.toLowerCase();
-
-  if (normalized.includes("biz-photo") || normalized.includes("booksy")) {
-    return 400;
-  }
-
-  if (normalized.includes("instagram") || normalized.includes("_n.")) {
-    return 250;
-  }
-
-  return 100;
+function createRoleMap(): Record<PhotoRole, ClassifiedImage[]> {
+  return {
+    hero: [],
+    location: [],
+    interior: [],
+    atmosphere: [],
+    process: [],
+    result: [],
+    team: [],
+    detail: [],
+    review: []
+  };
 }
 
-function collectCandidates(referencesDir: string): AssetCandidate[] {
-  return fs
-    .readdirSync(referencesDir, { withFileTypes: true })
-    .filter((entry: { isFile(): boolean; name: string }) => entry.isFile() && isImageFile(entry.name))
-    .map((entry: { name: string }) => {
-      const absolutePath = path.join(referencesDir, entry.name);
-      const stat = fs.statSync(absolutePath);
+function normalizeParts(relativePath: string): string[] {
+  return relativePath
+    .split(/[\\/]/)
+    .map((part) => part.toLowerCase())
+    .filter(Boolean);
+}
 
-      return {
-        absolutePath,
-        name: entry.name,
-        relativeName: entry.name,
-        size: stat.size,
-        priority: getPriority(entry.name)
-      };
-    })
-    .filter((candidate: AssetCandidate) => candidate.size >= 50_000);
+function getFolderRole(relativePath: string): PhotoRole | null {
+  const parts = normalizeParts(relativePath);
+
+  for (const part of parts.slice(0, -1)) {
+    if ((PHOTO_ROLES as readonly string[]).includes(part)) {
+      return part as PhotoRole;
+    }
+  }
+
+  return null;
+}
+
+function getFilePrefixRole(fileName: string): PhotoRole | null {
+  const baseName = path.parse(fileName).name.toLowerCase();
+  const prefix = baseName.split("_")[0];
+
+  if ((PHOTO_ROLES as readonly string[]).includes(prefix)) {
+    return prefix as PhotoRole;
+  }
+
+  return null;
+}
+
+function getRole(relativePath: string, fileName: string): PhotoRole | null {
+  return getFolderRole(relativePath) ?? getFilePrefixRole(fileName);
+}
+
+function walkImages(rootDir: string, currentDir = rootDir): Array<{
+  absolutePath: string;
+  fileName: string;
+  relativePath: string;
+}> {
+  const entries = fs.readdirSync(currentDir, { withFileTypes: true });
+  const images: Array<{
+    absolutePath: string;
+    fileName: string;
+    relativePath: string;
+  }> = [];
+
+  for (const entry of entries as Array<{ isDirectory(): boolean; isFile(): boolean; name: string }>) {
+    const absolutePath = path.join(currentDir, entry.name);
+
+    if (entry.isDirectory()) {
+      images.push(...walkImages(rootDir, absolutePath));
+      continue;
+    }
+
+    if (!entry.isFile() || !isImageFile(entry.name)) {
+      continue;
+    }
+
+    const relativePath = path.relative(rootDir, absolutePath);
+
+    images.push({
+      absolutePath,
+      fileName: entry.name,
+      relativePath
+    });
+  }
+
+  return images;
 }
 
 export function selectReferenceAssets(referencesDir: string): SelectedAssets {
-  const candidates = collectCandidates(referencesDir).sort((left, right) => {
-    if (right.priority !== left.priority) {
-      return right.priority - left.priority;
+  const byRole = createRoleMap();
+  const warnings: string[] = [];
+  const unclassifiedImages: string[] = [];
+  const allImages = walkImages(referencesDir);
+
+  for (const image of allImages) {
+    const actualRole = getRole(image.relativePath, image.fileName);
+
+    if (!actualRole) {
+      unclassifiedImages.push(image.relativePath);
+      warnings.push(`Unclassified reference image skipped: references/${image.relativePath.replaceAll("\\", "/")}`);
+      continue;
     }
 
-    if (right.size !== left.size) {
-      return right.size - left.size;
-    }
+    byRole[actualRole].push({ ...image, role: actualRole });
+  }
 
-    return left.name.localeCompare(right.name);
-  });
+  for (const role of PHOTO_ROLES) {
+    byRole[role].sort((left, right) => left.relativePath.localeCompare(right.relativePath));
+  }
 
-  const hero = candidates[0] ?? null;
-  const galleryImages = candidates
-    .slice(1)
-    .map((candidate) => candidate.relativeName)
-    .slice(0, 8);
+  if (byRole.hero.length === 0) {
+    throw new Error("No hero image found. Add hero_01.* or references/hero/.");
+  }
+
+  if (byRole.location.length === 0) {
+    warnings.push("No location image found.");
+  }
+
+  if (byRole.team.length === 0) {
+    warnings.push("No team image found.");
+  }
+
+  if (byRole.review.length === 0) {
+    warnings.push("No reviews found.");
+  }
+
+  warnings.push("No opening hours found.");
+  warnings.push("No phone found.");
+
+  const galleryImages = GALLERY_ROLES.flatMap((role) => byRole[role]);
+
+  if (galleryImages.length < 3) {
+    warnings.push("Gallery has fewer than 3 classified images.");
+  }
 
   return {
-    heroImage: hero?.relativeName ?? null,
+    byRole,
     galleryImages,
-    selectionNotes: [
-      "Prefer filenames containing 'biz-photo' or 'booksy' for the hero image.",
-      "Prefer remaining larger images as gallery candidates.",
-      "Filter out tiny assets below 50 KB to avoid icons/thumbnails.",
-      "Do not require perfect classification in v1; record limitations instead."
-    ]
+    unclassifiedImages,
+    warnings
   };
 }

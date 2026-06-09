@@ -5,9 +5,12 @@
   "type": "module",
   "packageManager": "pnpm@10.11.1",
   "scripts": {
+    "build:visibility-check": "tsc -p packages/visibility-check/tsconfig.json",
     "build:page-generator": "tsc -p packages/page-generator/tsconfig.json",
     "build:reference-discovery": "tsc -p packages/reference-discovery/tsconfig.json",
     "check": "pnpm -r check",
+    "check:visibility:cut-or-die": "node packages/visibility-check/dist/check.js",
+    "deploy:cut-or-die": "wrangler pages deploy examples/cut_or_die/page/public --project-name mova-card-cut-or-die",
     "discover:cut-or-die": "node packages/reference-discovery/dist/discover.js --name \"Cut or Die Barbershop\" --category \"barbershop\" --country \"PL\" --city \"Pruszcz Gdański\" --address \"Bajki 13/71, 83-010\" --out references",
     "generate:page:cut-or-die": "node packages/page-generator/dist/generate-page.js examples/cut_or_die/mova-card.json references examples/cut_or_die/page/public",
     "validate:example": "node packages/card-registry/src/validate-example.mjs"

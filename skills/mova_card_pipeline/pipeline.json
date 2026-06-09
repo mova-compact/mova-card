@@ -100,9 +100,9 @@
     {
       "id": "cloudflare_deployment",
       "type": "AUTO",
-      "status": "planned",
+      "status": "implemented",
       "skill": "skills/cloudflare_deploy/SKILL.md",
-      "package": "packages/cloudflare-deploy",
+      "package": "root scripts",
       "input": [
         "public/"
       ],
@@ -113,7 +113,7 @@
     {
       "id": "evidence_recording",
       "type": "AUTO",
-      "status": "planned",
+      "status": "implemented",
       "skill": "skills/mova_card_pipeline/SKILL.md",
       "package": null,
       "input": [

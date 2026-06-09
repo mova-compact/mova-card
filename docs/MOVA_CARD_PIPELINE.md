@@ -74,9 +74,9 @@ These gates prevent semantic drift.
 - `mova_card_build`
   - future `packages/card-builder`
 - `cloudflare_deployment`
-  - future `packages/cloudflare-deploy`
+  - implemented through Wrangler-based root deploy scripts
 - `evidence_recording`
-  - future proof/output recording automation
+  - implemented at the current repository level through deployment evidence artifacts
 
 ## Cut Or Die mapping
 

@@ -1,0 +1,9 @@
+{
+  "name": "@mova-card/visibility-check",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "check": "tsc -p tsconfig.json"
+  }
+}

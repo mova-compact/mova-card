@@ -8,7 +8,10 @@ const root = path.resolve(fileURLToPath(new URL("../../../", import.meta.url)));
 const schemaPath = path.join(root, "schemas", "mova-card.schema.json");
 const actionSchemaPath = path.join(root, "schemas", "action.schema.json");
 const policySchemaPath = path.join(root, "schemas", "policy.schema.json");
-const examplePath = path.join(root, "examples", "barber-example.mova-card.json");
+const targetArg = process.argv[2];
+const examplePath = targetArg
+  ? path.resolve(root, targetArg)
+  : path.join(root, "examples", "barber-example.mova-card.json");
 
 const ajv = new Ajv2020({ allErrors: true, strict: false });
 addFormats(ajv);
@@ -23,4 +26,4 @@ if (!validate(data)) {
   process.exit(1);
 }
 
-console.log("PASS: barber-example.mova-card.json is valid");
+console.log(`PASS: ${path.relative(root, examplePath)} is valid`);

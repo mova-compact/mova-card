@@ -1,0 +1,252 @@
+{
+  "schema": "mova-card",
+  "version": "1.0",
+  "business": {
+    "id": "cut_or_die_barbershop_pruszcz_gdanski_gmina_001",
+    "name": "Cut or Die Barbershop",
+    "category": "barbershop",
+    "location": {
+      "country": "PL",
+      "city": "Pruszcz Gdański (Gmina)",
+      "address": "Bajki, 13/71, 83-010"
+    }
+  },
+  "services": [
+    {
+      "id": "strzyzenie_wlosow_krotkich",
+      "name": "Strzyżenie włosów (krótkich)",
+      "durationMinutes": 40,
+      "price": {
+        "amount": 100,
+        "currency": "PLN"
+      },
+      "active": true
+    },
+    {
+      "id": "strzyzenie_wlosow_dlugich",
+      "name": "Strzyżenie włosów (długich)",
+      "description": "Włosy dłuższe niż 4 centymetry.",
+      "durationMinutes": 60,
+      "price": {
+        "amount": 120,
+        "currency": "PLN"
+      },
+      "active": true
+    },
+    {
+      "id": "strzyzenie_dzieci_do_6_lat",
+      "name": "Strzyżenie dzieci do 6 lat",
+      "durationMinutes": 40,
+      "price": {
+        "amount": 70,
+        "currency": "PLN"
+      },
+      "active": true
+    },
+    {
+      "id": "strzyzenie_dzieci_7_12_lat",
+      "name": "Strzyżenie dzieci od 7 do 12 lat",
+      "durationMinutes": 40,
+      "price": {
+        "amount": 80,
+        "currency": "PLN"
+      },
+      "active": true
+    },
+    {
+      "id": "strzyzenie_stary_mlody",
+      "name": "Strzyżenie stary & młody",
+      "description": "Strzyżenie ojciec + syn.",
+      "durationMinutes": 80,
+      "price": {
+        "amount": 140,
+        "currency": "PLN"
+      },
+      "active": true
+    },
+    {
+      "id": "combo_stary_mlody",
+      "name": "Combo stary & młody",
+      "durationMinutes": 90,
+      "price": {
+        "amount": 190,
+        "currency": "PLN"
+      },
+      "active": true
+    },
+    {
+      "id": "golenie_glowy_hot_shave",
+      "name": "Golenie głowy (Hot shave)",
+      "durationMinutes": 40,
+      "price": {
+        "amount": 90,
+        "currency": "PLN"
+      },
+      "active": true
+    },
+    {
+      "id": "golenie_brody_hot_shave",
+      "name": "Golenie brody (Hot shave)",
+      "durationMinutes": 40,
+      "price": {
+        "amount": 90,
+        "currency": "PLN"
+      },
+      "active": true
+    },
+    {
+      "id": "strzyzenie_brody",
+      "name": "Strzyżenie brody",
+      "durationMinutes": 40,
+      "price": {
+        "amount": 100,
+        "currency": "PLN"
+      },
+      "active": true
+    },
+    {
+      "id": "repigmentacja_brody_strzyzenie_brody",
+      "name": "Repigmentacja brody + strzyżenie brody",
+      "durationMinutes": 60,
+      "price": {
+        "amount": 160,
+        "currency": "PLN"
+      },
+      "active": true
+    },
+    {
+      "id": "combo",
+      "name": "Combo",
+      "durationMinutes": 60,
+      "price": {
+        "amount": 150,
+        "currency": "PLN"
+      },
+      "active": true
+    },
+    {
+      "id": "combo_repigmentacja_brody",
+      "name": "Combo + repigmentacja brody",
+      "durationMinutes": 90,
+      "price": {
+        "amount": 190,
+        "currency": "PLN"
+      },
+      "active": true
+    },
+    {
+      "id": "combo_full",
+      "name": "Combo FULL",
+      "description": "Combo + wosk + masaże",
+      "durationMinutes": 90,
+      "price": {
+        "amount": 190,
+        "currency": "PLN"
+      },
+      "active": true
+    },
+    {
+      "id": "full_wosk",
+      "name": "FULL WOSK",
+      "description": "Woskowanie uszu, nosa, brwi.",
+      "durationMinutes": 10,
+      "price": {
+        "amount": 40,
+        "currency": "PLN"
+      },
+      "active": true
+    },
+    {
+      "id": "woskowanie_uszu",
+      "name": "Woskowanie uszu",
+      "durationMinutes": 5,
+      "price": {
+        "amount": 20,
+        "currency": "PLN"
+      },
+      "active": true
+    },
+    {
+      "id": "woskowanie_nosa",
+      "name": "Woskowanie nosa",
+      "durationMinutes": 5,
+      "price": {
+        "amount": 20,
+        "currency": "PLN"
+      },
+      "active": true
+    },
+    {
+      "id": "woskowanie_brwi",
+      "name": "Woskowanie brwi",
+      "durationMinutes": 5,
+      "price": {
+        "amount": 20,
+        "currency": "PLN"
+      },
+      "active": true
+    }
+  ],
+  "actions": [
+    {
+      "type": "info_lookup",
+      "mode": "INFO_ONLY",
+      "requiresUserConfirmation": false,
+      "description": "Use publicly visible business card data to answer factual questions about the barbershop, services, prices, location, and public links."
+    },
+    {
+      "type": "open_purchase_link",
+      "mode": "DEEP_LINK",
+      "requiresUserConfirmation": true,
+      "urlTemplate": "https://booksy.com/pl-pl/196062_cut-or-die-barbershop_barber-shop_21808_straszyn#ba_s=seo",
+      "description": "Open the public Booksy booking page because the observable public surface exposes booking through a third-party booking link rather than a public direct API."
+    }
+  ],
+  "policies": [
+    {
+      "action": "open_purchase_link",
+      "rules": {
+        "requiresUserConfirmation": true,
+        "destructive": false,
+        "paymentAllowed": false
+      }
+    }
+  ],
+  "links": {
+    "booksy": "https://booksy.com/pl-pl/196062_cut-or-die-barbershop_barber-shop_21808_straszyn#ba_s=seo",
+    "facebook": "https://www.facebook.com/cutordiebarbershop/",
+    "instagram": "https://www.instagram.com/cut_or_die_barbershop/",
+    "googleMaps": "https://share.google/T0hVbtTblelB3leA1"
+  },
+  "trust": {
+    "verified": false,
+    "lastCheckedAt": "2026-06-09T00:00:00+02:00"
+  },
+  "metadata": {
+    "sourceType": "public-observation-only",
+    "recommendedMvpActionMode": "DEEP_LINK",
+    "publicAmenities": [
+      "Parking",
+      "Dostępne dla niepełnosprawnych",
+      "Program lojalnościowy",
+      "Zwierzęta dozwolone",
+      "Przyjazne dla dzieci"
+    ],
+    "publicRating": {
+      "value": 5.0,
+      "reviewCount": 696,
+      "source": "Booksy"
+    },
+    "observedStaff": [
+      "David",
+      "Klaudiusz",
+      "Victor"
+    ],
+    "sourceLinks": [
+      "https://booksy.com/pl-pl/196062_cut-or-die-barbershop_barber-shop_21808_straszyn#ba_s=seo",
+      "https://www.facebook.com/cutordiebarbershop/",
+      "https://www.instagram.com/cut_or_die_barbershop/",
+      "https://share.google/T0hVbtTblelB3leA1"
+    ]
+  }
+}

@@ -1,0 +1,203 @@
+{
+  "@context": "https://schema.org",
+  "@type": "HairSalon",
+  "name": "Cut or Die Barbershop",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "Bajki, 13/71",
+    "postalCode": "83-010",
+    "addressLocality": "Pruszcz Gdański (Gmina)",
+    "addressCountry": "PL"
+  },
+  "url": "https://booksy.com/pl-pl/196062_cut-or-die-barbershop_barber-shop_21808_straszyn#ba_s=seo",
+  "sameAs": [
+    "https://www.facebook.com/cutordiebarbershop/",
+    "https://www.instagram.com/cut_or_die_barbershop/",
+    "https://share.google/T0hVbtTblelB3leA1"
+  ],
+  "aggregateRating": {
+    "@type": "AggregateRating",
+    "ratingValue": 5.0,
+    "reviewCount": 696
+  },
+  "hasOfferCatalog": {
+    "@type": "OfferCatalog",
+    "name": "Public services",
+    "itemListElement": [
+      {
+        "@type": "Offer",
+        "name": "Strzyżenie włosów (krótkich)",
+        "price": 100,
+        "priceCurrency": "PLN",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "Strzyżenie włosów (krótkich)"
+        }
+      },
+      {
+        "@type": "Offer",
+        "name": "Strzyżenie włosów (długich)",
+        "price": 120,
+        "priceCurrency": "PLN",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "Strzyżenie włosów (długich)",
+          "description": "Włosy dłuższe niż 4 centymetry."
+        }
+      },
+      {
+        "@type": "Offer",
+        "name": "Strzyżenie dzieci do 6 lat",
+        "price": 70,
+        "priceCurrency": "PLN",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "Strzyżenie dzieci do 6 lat"
+        }
+      },
+      {
+        "@type": "Offer",
+        "name": "Strzyżenie dzieci od 7 do 12 lat",
+        "price": 80,
+        "priceCurrency": "PLN",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "Strzyżenie dzieci od 7 do 12 lat"
+        }
+      },
+      {
+        "@type": "Offer",
+        "name": "Strzyżenie stary & młody",
+        "price": 140,
+        "priceCurrency": "PLN",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "Strzyżenie stary & młody",
+          "description": "Strzyżenie ojciec + syn."
+        }
+      },
+      {
+        "@type": "Offer",
+        "name": "Combo stary & młody",
+        "price": 190,
+        "priceCurrency": "PLN",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "Combo stary & młody"
+        }
+      },
+      {
+        "@type": "Offer",
+        "name": "Golenie głowy (Hot shave)",
+        "price": 90,
+        "priceCurrency": "PLN",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "Golenie głowy (Hot shave)"
+        }
+      },
+      {
+        "@type": "Offer",
+        "name": "Golenie brody (Hot shave)",
+        "price": 90,
+        "priceCurrency": "PLN",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "Golenie brody (Hot shave)"
+        }
+      },
+      {
+        "@type": "Offer",
+        "name": "Strzyżenie brody",
+        "price": 100,
+        "priceCurrency": "PLN",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "Strzyżenie brody"
+        }
+      },
+      {
+        "@type": "Offer",
+        "name": "Repigmentacja brody + strzyżenie brody",
+        "price": 160,
+        "priceCurrency": "PLN",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "Repigmentacja brody + strzyżenie brody"
+        }
+      },
+      {
+        "@type": "Offer",
+        "name": "Combo",
+        "price": 150,
+        "priceCurrency": "PLN",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "Combo"
+        }
+      },
+      {
+        "@type": "Offer",
+        "name": "Combo + repigmentacja brody",
+        "price": 190,
+        "priceCurrency": "PLN",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "Combo + repigmentacja brody"
+        }
+      },
+      {
+        "@type": "Offer",
+        "name": "Combo FULL",
+        "price": 190,
+        "priceCurrency": "PLN",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "Combo FULL",
+          "description": "Combo + wosk + masaże"
+        }
+      },
+      {
+        "@type": "Offer",
+        "name": "FULL WOSK",
+        "price": 40,
+        "priceCurrency": "PLN",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "FULL WOSK",
+          "description": "Woskowanie uszu, nosa, brwi."
+        }
+      },
+      {
+        "@type": "Offer",
+        "name": "Woskowanie uszu",
+        "price": 20,
+        "priceCurrency": "PLN",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "Woskowanie uszu"
+        }
+      },
+      {
+        "@type": "Offer",
+        "name": "Woskowanie nosa",
+        "price": 20,
+        "priceCurrency": "PLN",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "Woskowanie nosa"
+        }
+      },
+      {
+        "@type": "Offer",
+        "name": "Woskowanie brwi",
+        "price": 20,
+        "priceCurrency": "PLN",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "Woskowanie brwi"
+        }
+      }
+    ]
+  }
+}

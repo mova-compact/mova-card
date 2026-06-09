@@ -1,93 +1,408 @@
-# MOVA Card Pipeline Skill
+# MOVA Card Meta Skill v1
 
 ## Purpose
 
-This skill is the canonical pipeline contract for building and projecting a MOVA Card business profile.
+Produce a complete AI-ready business profile from public business information, approved media assets and validated contracts.
 
-It does not introduce new runtime behavior.
+This file is the canonical pipeline skill stored at:
 
-It connects existing and future repository capabilities into one bounded flow:
+`skills/mova_card_pipeline/SKILL.md`
+
+The meta skill does not execute business actions itself.
+
+The meta skill orchestrates existing MOVA Card skills into a single contract-bound pipeline.
+
+---
+
+# Canonical Formula
 
 ```text
-Business input
-→ Reference Link Discovery
-→ Human Link Approval
-→ Human Photo Classification
-→ MOVA Card Build
-→ MOVA Card Validation
-→ Cloudflare Page Generation
-→ Page Validation
-→ Cloudflare Deployment
-→ Evidence Recording
+Business
+    ↓
+Reference Discovery
+    ↓
+Reference Approval
+    ↓
+MOVA Card
+    ↓
+Validation
+    ↓
+Cloudflare Page
+    ↓
+Deployment
+    ↓
+Evidence
 ```
 
-## Source of truth
+---
 
-MOVA Card remains the source of truth for business semantics.
+# Input
 
-The page, JSON-LD, OpenAPI, discovery files, and future deployment artifacts are projections or proofs derived from the card.
+Minimum:
 
-## Current repository mapping
+```text
+Business name
+Category
+Country
+City
+```
 
-Implemented now:
+Optional:
 
-- `packages/reference-discovery`
-- `packages/card-registry`
-- `packages/page-generator`
+```text
+Address
+Known website
+Known social links
+Known booking link
+```
 
-Human gates now:
+---
 
-- reference link approval
-- reference photo classification
+# Pipeline
 
-Planned later:
+## Step 1
 
-- `packages/card-builder`
-- `packages/cloudflare-deploy`
-- evidence automation
+Reference Link Discovery
 
-## Human gates
+Skill:
 
-Human decisions are mandatory at two points:
+```text
+skills/reference_link_discovery/SKILL.md
+```
 
-1. Approve which public links are accepted as business references.
-2. Assign the meaning of photos through role naming or role folders.
+Output:
 
-The generator must not infer business approval.
+```text
+reference-links.json
+link.md
+```
 
-The generator must not infer photo meaning.
+Status:
 
-## PASS
+```text
+AUTO
+```
 
-Pipeline PASS means all required implemented steps succeeded for the current scope:
+---
 
-- reference discovery output exists
-- MOVA Card exists
-- schema validation passes
-- page generation passes
-- page validation passes for the currently implemented checks
+## Step 2
 
-## NO-GO
+Reference Review
 
-Stop or reject the flow if:
+Human reviews:
 
-- business identity is missing
-- required input artifact is missing
-- MOVA Card validation fails
-- hero photo is missing
-- page generation fails
+```text
+booking links
+social links
+maps links
+directories
+conflicts
+```
 
-## Canonical rule
+Status:
+
+```text
+HUMAN_GATE
+```
+
+Output:
+
+```text
+approved reference set
+```
+
+---
+
+## Step 3
+
+Reference Photo Collection
+
+Human prepares classified photos.
+
+Supported roles:
+
+```text
+hero
+location
+interior
+atmosphere
+process
+result
+team
+detail
+review
+```
+
+Status:
+
+```text
+HUMAN_GATE
+```
+
+Output:
+
+```text
+references/
+```
+
+---
+
+## Step 4
+
+MOVA Card Build
+
+Skill:
+
+```text
+skills/mova_card_builder/SKILL.md
+```
+
+Input:
+
+```text
+approved references
+```
+
+Output:
+
+```text
+mova-card.json
+```
+
+Status:
+
+```text
+AUTO
+```
+
+---
+
+## Step 5
+
+MOVA Card Validation
+
+Skill:
+
+```text
+packages/card-registry
+```
+
+Checks:
+
+```text
+schema validity
+required fields
+action definitions
+links integrity
+```
+
+Output:
+
+```text
+PASS
+or
+FAIL
+```
+
+Status:
+
+```text
+VERIFY
+```
+
+---
+
+## Step 6
+
+Cloudflare Page Generation
+
+Skill:
+
+```text
+skills/business_page_generator/SKILL.md
+```
+
+Input:
+
+```text
+mova-card.json
+references/
+```
+
+Output:
+
+```text
+public/
+```
+
+Status:
+
+```text
+AUTO
+```
+
+---
+
+## Step 7
+
+Page Validation
+
+Checks:
+
+```text
+hero exists
+required files exist
+JSON-LD valid
+OpenAPI valid
+page generated
+```
+
+Status:
+
+```text
+VERIFY
+```
+
+Output:
+
+```text
+PASS
+or
+FAIL
+```
+
+---
+
+## Step 8
+
+Cloudflare Deployment
+
+Skill:
+
+```text
+skills/cloudflare_deploy/SKILL.md
+```
+
+Input:
+
+```text
+public/
+```
+
+Output:
+
+```text
+public URL
+```
+
+Status:
+
+```text
+AUTO
+```
+
+---
+
+## Step 9
+
+Evidence Recording
+
+Record:
+
+```text
+business id
+commit hash
+deployment URL
+generation timestamp
+validation results
+```
+
+Output:
+
+```text
+evidence record
+```
+
+Status:
+
+```text
+AUTO
+```
+
+---
+
+# PASS Conditions
+
+Pipeline is successful only if:
+
+```text
+reference-links.json exists
+mova-card.json exists
+schema validation PASS
+page generation PASS
+deployment PASS
+evidence recorded
+```
+
+---
+
+# NO-GO Conditions
+
+Stop pipeline if:
+
+```text
+no business identity
+no hero photo
+schema FAIL
+page generation FAIL
+deployment FAIL
+```
+
+---
+
+# Human Responsibilities
+
+Human is responsible for:
+
+```text
+approving discovered links
+supplying photos
+assigning photo roles
+approving final business representation
+```
+
+---
+
+# Automation Responsibilities
+
+Automation is responsible for:
+
+```text
+discovery
+card generation
+validation
+page generation
+deployment
+evidence collection
+```
+
+---
+
+# Canonical Rule
 
 ```text
 Human provides meaning.
-MOVA Card provides truth.
-Packages provide execution.
-Validation provides go/no-go.
+
+MOVA provides structure.
+
+Skills provide execution.
+
 Evidence proves completion.
 ```
 
-## Machine-readable manifest
+---
+
+# Machine-readable manifest
 
 See:
 

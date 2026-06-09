@@ -128,6 +128,10 @@ Typical NO-GO conditions:
 
 - skill: `skills/mova_card_pipeline/SKILL.md`
 - manifest: `skills/mova_card_pipeline/pipeline.json`
+- discovery skill: `skills/reference_link_discovery/SKILL.md`
+- page generation skill: `skills/business_page_generator/SKILL.md`
+- builder placeholder: `skills/mova_card_builder/SKILL.md`
+- deploy placeholder: `skills/cloudflare_deploy/SKILL.md`
 
 The manifest is the machine-readable pipeline contract.
 

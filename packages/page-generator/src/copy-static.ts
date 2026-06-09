@@ -3,6 +3,7 @@ import path from "node:path";
 import type { ClassifiedImage, PhotoRole } from "./reference-assets.js";
 
 export type StaticCopyInput = {
+  aiDiscoveryManifest: string;
   movaCardPath: string;
   jsonldPath: string;
   openapiPath: string;
@@ -32,8 +33,10 @@ export function copyStaticArtifacts(input: StaticCopyInput): string[] {
   ensureDir(imagesOutputDir);
 
   copyFile(input.movaCardPath, path.join(input.outputDir, "mova-card.json"));
+  copyFile(input.movaCardPath, path.join(input.outputDir, ".well-known", "mova-card.json"));
   copyFile(input.jsonldPath, path.join(input.outputDir, "jsonld.json"));
   copyFile(input.openapiPath, path.join(input.outputDir, "openapi.yaml"));
+  fs.writeFileSync(path.join(input.outputDir, "ai-discovery.json"), input.aiDiscoveryManifest, "utf8");
 
   const imageNames = Array.from(
     new Set(

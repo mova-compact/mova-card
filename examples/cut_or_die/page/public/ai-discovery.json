@@ -1,0 +1,31 @@
+{
+  "schema": "mova-ai-discovery",
+  "version": "1.0",
+  "canonicalUrl": "https://mova-card-cut-or-die.pages.dev/",
+  "businessId": "cut_or_die_barbershop_pruszcz_gdanski_gmina_001",
+  "businessName": "Cut or Die Barbershop",
+  "sourceOfTruth": {
+    "type": "mova-card",
+    "url": "https://mova-card-cut-or-die.pages.dev/mova-card.json",
+    "wellKnownUrl": "https://mova-card-cut-or-die.pages.dev/.well-known/mova-card.json"
+  },
+  "machineReadable": {
+    "movaCard": "https://mova-card-cut-or-die.pages.dev/mova-card.json",
+    "jsonld": "https://mova-card-cut-or-die.pages.dev/jsonld.json",
+    "openapi": "https://mova-card-cut-or-die.pages.dev/openapi.yaml",
+    "sitemap": "https://mova-card-cut-or-die.pages.dev/sitemap.xml"
+  },
+  "actions": [
+    {
+      "mode": "DEEP_LINK",
+      "name": "open_booksy_booking",
+      "type": "open_purchase_link",
+      "url": "https://booksy.com/pl-pl/196062_cut-or-die-barbershop_barber-shop_21808_straszyn#ba_s=seo"
+    }
+  ],
+  "visibility": {
+    "mode": "PUBLIC",
+    "allowSearchIndexing": true,
+    "allowAICrawlers": true
+  }
+}

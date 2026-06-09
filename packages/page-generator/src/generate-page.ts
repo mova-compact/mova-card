@@ -2,6 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { copyStaticArtifacts, resetOutputDirectory } from "./copy-static.js";
 import {
+  renderAiDiscoveryManifest,
   renderIndexHtml,
   renderManifest,
   renderRobotsTxt,
@@ -15,7 +16,7 @@ const DEFAULT_BASE_URL = "https://example.mova.cards";
 
 function usage(): never {
   console.error(
-    "Usage: node packages/page-generator/dist/generate-page.js <mova-card.json> <references-dir> <output-dir>"
+    "Usage: node packages/page-generator/dist/generate-page.js <mova-card.json> <references-dir> <output-dir> [base-url]"
   );
   process.exit(1);
   throw new Error("Unreachable");
@@ -52,7 +53,7 @@ function getBaseUrl(card: MovaCard): string {
 }
 
 function main(): void {
-  const [, , movaCardArg, referencesArg, outputArg] = process.argv;
+  const [, , movaCardArg, referencesArg, outputArg, baseUrlArg] = process.argv;
   if (!movaCardArg || !referencesArg || !outputArg) {
     usage();
   }
@@ -75,6 +76,7 @@ function main(): void {
   resetOutputDirectory(outputDir);
 
   const copiedImages = copyStaticArtifacts({
+    aiDiscoveryManifest: renderAiDiscoveryManifest(movaCard, baseUrlArg ?? getBaseUrl(movaCard)),
     movaCardPath,
     jsonldPath,
     openapiPath,
@@ -83,7 +85,7 @@ function main(): void {
     byRole: selectedAssets.byRole
   });
 
-  const baseUrl = getBaseUrl(movaCard);
+  const baseUrl = baseUrlArg ?? getBaseUrl(movaCard);
 
   writeTextFile(path.join(outputDir, "styles.css"), renderStyles());
   writeTextFile(

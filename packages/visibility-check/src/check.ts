@@ -9,10 +9,13 @@ type PathResult = {
 
 type VisibilityResult = {
   baseUrl: string;
+  canonicalLinkPresent: boolean;
   checkedAt: string;
   homepageContainsDiscoveryLinks: boolean;
   paths: PathResult[];
   robotsAllowsCrawling: boolean;
+  robotsReferencesCanonicalSitemap: boolean;
+  sitemapContainsCanonicalUrl: boolean;
 };
 
 declare const process: {
@@ -23,6 +26,8 @@ declare const process: {
 const REQUIRED_PATHS = [
   "/",
   "/mova-card.json",
+  "/.well-known/mova-card.json",
+  "/ai-discovery.json",
   "/openapi.yaml",
   "/jsonld.json",
   "/robots.txt",
@@ -42,13 +47,18 @@ function toAbsoluteUrl(baseUrl: string, pathName: string): string {
 
 async function checkPath(baseUrl: string, pathName: string): Promise<PathResult> {
   const response = await fetch(toAbsoluteUrl(baseUrl, pathName), {
+    cache: "no-store",
+    headers: {
+      "Cache-Control": "no-cache",
+      Pragma: "no-cache"
+    },
     redirect: "follow"
   });
   const body = await response.text();
   const contentType = response.headers.get("content-type");
   let parseStatus: PathResult["parseStatus"] = "not_checked";
 
-  if (pathName === "/mova-card.json" || pathName === "/jsonld.json") {
+  if (pathName === "/mova-card.json" || pathName === "/.well-known/mova-card.json" || pathName === "/ai-discovery.json" || pathName === "/jsonld.json") {
     try {
       JSON.parse(body);
       parseStatus = "pass";
@@ -80,6 +90,11 @@ async function main(): Promise<void> {
   const baseUrl = new URL(baseUrlArg).toString();
   const absoluteRootUrl = toAbsoluteUrl(baseUrl, "/");
   const homepageResponse = await fetch(absoluteRootUrl, {
+    cache: "no-store",
+    headers: {
+      "Cache-Control": "no-cache",
+      Pragma: "no-cache"
+    },
     redirect: "follow"
   });
   const homepageBody = await homepageResponse.text();
@@ -95,17 +110,30 @@ async function main(): Promise<void> {
   const otherEntries = await Promise.all(remainingPaths.map((pathName) => checkPath(baseUrl, pathName)));
   const paths = [homepageEntry, ...otherEntries];
   const robots = paths.find((entry) => entry.path === "/robots.txt");
+  const sitemap = paths.find((entry) => entry.path === "/sitemap.xml");
   const robotsAllowsCrawling = robots?.bodyPreview.includes("Allow: /") ?? false;
-  const homepageContainsDiscoveryLinks = ["/mova-card.json", "/openapi.yaml", "/jsonld.json"].every((needle) =>
+  const robotsReferencesCanonicalSitemap = robots?.bodyPreview.includes(`${baseUrl.replace(/\/$/, "")}/sitemap.xml`) ?? false;
+  const homepageContainsDiscoveryLinks = [
+    "/mova-card.json",
+    "/jsonld.json",
+    "/openapi.yaml",
+    "/ai-discovery.json",
+    'rel="canonical"'
+  ].every((needle) =>
     homepageBody.includes(needle)
   );
+  const canonicalLinkPresent = homepageBody.includes(`href="${baseUrl}"`) || homepageBody.includes(`href="${baseUrl.replace(/\/$/, "")}/"`);
+  const sitemapContainsCanonicalUrl = sitemap?.bodyPreview.includes(baseUrl.replace(/\/$/, "")) ?? false;
 
   const result: VisibilityResult = {
     baseUrl,
+    canonicalLinkPresent,
     checkedAt: new Date().toISOString(),
     homepageContainsDiscoveryLinks,
     paths,
-    robotsAllowsCrawling
+    robotsAllowsCrawling,
+    robotsReferencesCanonicalSitemap,
+    sitemapContainsCanonicalUrl
   };
 
   console.log(renderSummary(result));

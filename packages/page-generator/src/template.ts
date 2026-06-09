@@ -1,4 +1,4 @@
-import type { MovaCard } from "./types.js";
+import type { ActionMode, MovaCard } from "./types.js";
 import type { ClassifiedImage, PhotoRole } from "./reference-assets.js";
 
 export type PageRenderInput = {
@@ -15,6 +15,13 @@ export type PageRenderInput = {
 type PrimaryAction = {
   href: string;
   label: string;
+};
+
+type AiDiscoveryAction = {
+  mode: ActionMode;
+  name: string;
+  type: string;
+  url: string;
 };
 
 function escapeHtml(value: string): string {
@@ -670,8 +677,20 @@ export function renderRobotsTxt(baseUrl: string): string {
 
 export function renderSitemapXml(baseUrl: string): string {
   const normalizedBaseUrl = baseUrl.replace(/\/$/, "");
+  const paths = [
+    "/",
+    "/mova-card.json",
+    "/jsonld.json",
+    "/openapi.yaml",
+    "/ai-discovery.json",
+    "/.well-known/mova-card.json"
+  ];
 
-  return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n  <url>\n    <loc>${escapeHtml(normalizedBaseUrl)}/</loc>\n  </url>\n</urlset>\n`;
+  const urls = paths
+    .map((pathName) => `  <url>\n    <loc>${escapeHtml(`${normalizedBaseUrl}${pathName === "/" ? "/" : pathName}`)}</loc>\n  </url>`)
+    .join("\n");
+
+  return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`;
 }
 
 export function renderManifest(card: MovaCard): string {
@@ -683,6 +702,61 @@ export function renderManifest(card: MovaCard): string {
       display: "standalone",
       background_color: "#0f1416",
       theme_color: "#59d9e8"
+    },
+    null,
+    2
+  );
+}
+
+function getAiDiscoveryActions(card: MovaCard): AiDiscoveryAction[] {
+  const actions: AiDiscoveryAction[] = [];
+
+  for (const [index, action] of card.actions.entries()) {
+    const url = action.urlTemplate ?? action.endpoint ?? null;
+    if (!url) {
+      continue;
+    }
+
+    actions.push({
+      mode: action.mode,
+      name: action.type === "open_purchase_link"
+        ? "open_booksy_booking"
+        : `${action.type}_${index + 1}`,
+      type: action.type,
+      url
+    });
+  }
+
+  return actions;
+}
+
+export function renderAiDiscoveryManifest(card: MovaCard, baseUrl: string): string {
+  const normalizedBaseUrl = baseUrl.replace(/\/$/, "");
+
+  return JSON.stringify(
+    {
+      schema: "mova-ai-discovery",
+      version: "1.0",
+      canonicalUrl: `${normalizedBaseUrl}/`,
+      businessId: card.business.id,
+      businessName: card.business.name,
+      sourceOfTruth: {
+        type: "mova-card",
+        url: `${normalizedBaseUrl}/mova-card.json`,
+        wellKnownUrl: `${normalizedBaseUrl}/.well-known/mova-card.json`
+      },
+      machineReadable: {
+        movaCard: `${normalizedBaseUrl}/mova-card.json`,
+        jsonld: `${normalizedBaseUrl}/jsonld.json`,
+        openapi: `${normalizedBaseUrl}/openapi.yaml`,
+        sitemap: `${normalizedBaseUrl}/sitemap.xml`
+      },
+      actions: getAiDiscoveryActions(card),
+      visibility: {
+        mode: "PUBLIC",
+        allowSearchIndexing: true,
+        allowAICrawlers: true
+      }
     },
     null,
     2
@@ -714,6 +788,10 @@ export function renderIndexHtml(input: PageRenderInput): string {
     <meta name="twitter:card" content="summary_large_image">
     ${ogImage ? `<meta name="twitter:image" content="${escapeHtml(ogImage)}">` : ""}
     <link rel="canonical" href="${escapeHtml(input.baseUrl)}">
+    <link rel="alternate" type="application/json" href="/mova-card.json" title="MOVA Card">
+    <link rel="alternate" type="application/ld+json" href="/jsonld.json" title="JSON-LD">
+    <link rel="service-desc" type="application/yaml" href="/openapi.yaml" title="OpenAPI">
+    <link rel="alternate" type="application/json" href="/ai-discovery.json" title="AI Discovery Manifest">
     <link rel="manifest" href="/manifest.json">
     <link rel="stylesheet" href="/styles.css">
     <script type="application/ld+json">${input.jsonld}</script>

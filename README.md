@@ -45,6 +45,11 @@ packages/mova-agent/  Minimal MOVA Agent runtime over MOVA Card
 .github/workflows/    CI placeholders
 ```
 
+Schema docs:
+
+- Active schema surface: `schemas/`
+- Future candidate extensions: `docs/MOVA_CARD_SCHEMA_V1_1_CANDIDATE.md`
+
 ## Current first task
 
 See `docs/tasks/CODEX_TASK_001_REPO_BOOTSTRAP.md`.

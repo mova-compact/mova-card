@@ -1,0 +1,16 @@
+{
+  "publicDir": "examples/cut_or_die/page/public",
+  "checkedAt": "2026-06-13T07:13:34.168Z",
+  "role": "VERIFY",
+  "summary": {
+    "robotsAllowsCrawling": true,
+    "robotsHasSitemap": true,
+    "sitemapHasCanonicalUrl": true,
+    "canonicalLinkPresent": true,
+    "googleVerificationFile": "google781fd2ac57e4fa5a.html"
+  },
+  "warnings": [
+    "Google Search Console visibility must be confirmed externally; local audit only verifies file presence"
+  ],
+  "errors": []
+}

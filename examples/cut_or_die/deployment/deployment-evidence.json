@@ -2,9 +2,12 @@
   "businessId": "cut_or_die_barbershop_pruszcz_gdanski_gmina_001",
   "projectName": "cut-or-die",
   "deploymentUrl": "https://cut-or-die.pages.dev",
-  "deployedAt": "2026-06-09T11:21:25.804Z",
-  "commitHash": "DIRTY_WORKTREE_DEPLOY_2026-06-09",
+  "previewDeploymentUrl": "https://8f1c4665.cut-or-die.pages.dev",
+  "deployedAt": "2026-06-13T08:08:10.2966525+02:00",
+  "commitHash": "DIRTY_WORKTREE_DEPLOY_2026-06-13",
   "sourcePublicDir": "examples/cut_or_die/page/public",
   "visibilityMode": "PUBLIC",
-  "externalProfilesLinked": false
+  "externalProfilesLinked": false,
+  "pageMode": "business-first-with-embedded-ai-profile",
+  "donorTemplate": "шаблон/OBX-Haircut-Salon-template"
 }

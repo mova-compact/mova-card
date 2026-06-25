@@ -31,6 +31,12 @@ export type SelectedAssets = {
 
 const IMAGE_EXTENSIONS = new Set([".jpg", ".jpeg", ".png", ".webp", ".avif"]);
 const GALLERY_ROLES: PhotoRole[] = ["interior", "atmosphere", "process", "result", "detail"];
+const HERO_OVERRIDE_FILE_NAMES = new Set([
+  "555424742_122243683856157799_5669517930416503188_n.jpg"
+]);
+const TEAM_FALLBACK_FILE_NAMES = new Set([
+  "615854679_17939384583107739_3066476740523453772_n.jpg"
+]);
 
 function isImageFile(fileName: string): boolean {
   return IMAGE_EXTENSIONS.has(path.extname(fileName).toLowerCase());
@@ -81,6 +87,14 @@ function getFilePrefixRole(fileName: string): PhotoRole | null {
 }
 
 function getRole(relativePath: string, fileName: string): PhotoRole | null {
+  if (HERO_OVERRIDE_FILE_NAMES.has(fileName)) {
+    return "hero";
+  }
+
+  if (TEAM_FALLBACK_FILE_NAMES.has(fileName)) {
+    return "team";
+  }
+
   return getFolderRole(relativePath) ?? getFilePrefixRole(fileName);
 }
 

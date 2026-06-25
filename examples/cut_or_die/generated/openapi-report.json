@@ -1,0 +1,11 @@
+{
+  "input": "examples/cut_or_die/mova-card.json",
+  "output": "examples/cut_or_die/generated/openapi.yaml",
+  "checkedAt": "2026-06-13T07:09:24.873Z",
+  "role": "CREATE",
+  "summary": {
+    "hasDeepLinkAction": true,
+    "hasDirectApiAction": false,
+    "pathCount": 3
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "input": "examples\\cut_or_die\\mova-card.json",
+  "output": "examples\\cut_or_die\\generated\\jsonld.json",
+  "checkedAt": "2026-06-14T07:07:18.253Z",
+  "summary": {
+    "sameAsCount": 4,
+    "activeServices": 17,
+    "hasAggregateRating": true,
+    "faqCount": 6
+  },
+  "validation": {
+    "isHairSalon": true,
+    "hasAddress": true,
+    "hasOfferCatalog": true,
+    "hasAggregateRating": true,
+    "hasFaqPage": true,
+    "sameAsIncludesBooksy": true,
+    "sameAsIncludesFacebook": true,
+    "sameAsIncludesInstagram": true,
+    "sameAsIncludesGoogleMaps": true
+  }
+}

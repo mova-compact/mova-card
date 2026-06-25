@@ -1,0 +1,11 @@
+{
+  "input": "examples/cut_or_die/mova-card.json",
+  "outputDir": "examples/cut_or_die/generated/indexing",
+  "checkedAt": "2026-06-13T07:13:08.901Z",
+  "role": "CREATE",
+  "summary": {
+    "canonicalUrl": "https://cut-or-die.pages.dev/",
+    "writesRobots": true,
+    "writesSitemap": true
+  }
+}

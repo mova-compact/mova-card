@@ -10,3 +10,4 @@ dist/
 coverage/
 package-lock.json
 *.log
+шаблон/

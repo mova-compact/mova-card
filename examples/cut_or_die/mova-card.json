@@ -237,6 +237,62 @@
       "reviewCount": 696,
       "source": "Booksy"
     },
+    "publicReviewSnippets": [
+      {
+        "author": "Aleksy",
+        "publishedAt": "2026-06-12",
+        "service": "Strzyżenie włosów (długich)",
+        "staff": "David",
+        "source": "Booksy",
+        "verified": true,
+        "text": "świetny salon a barber jeszcze lepszy"
+      },
+      {
+        "author": "Bartłomiej",
+        "publishedAt": "2026-06-09",
+        "service": "Combo",
+        "staff": "Klaudiusz",
+        "source": "Booksy",
+        "verified": true,
+        "text": "wszystko jak należy. Byłem pierwszy raz i na pewno wrócę"
+      },
+      {
+        "author": "Matthew",
+        "publishedAt": "2026-06-08",
+        "service": "Combo",
+        "staff": "David",
+        "source": "Booksy",
+        "verified": true,
+        "text": "Pełna profeska!"
+      },
+      {
+        "author": "Piotr",
+        "publishedAt": "2026-06-03",
+        "service": "Strzyżenie włosów (krótkich)",
+        "staff": "David",
+        "source": "Booksy",
+        "verified": true,
+        "text": "Polecam."
+      },
+      {
+        "author": "Adam",
+        "publishedAt": "2026-05-30",
+        "service": "Strzyżenie włosów (krótkich)",
+        "staff": "David",
+        "source": "Booksy",
+        "verified": true,
+        "text": "Zajebista robota jak zawsze"
+      },
+      {
+        "author": "Kacper",
+        "publishedAt": "2026-05-25",
+        "service": "Strzyżenie włosów (krótkich)",
+        "staff": "David",
+        "source": "Booksy",
+        "verified": true,
+        "text": "przyjdź, wyjdź 100% zadowolony, powtórz. Jak zawsze mucha nie siada"
+      }
+    ],
     "observedStaff": [
       "David",
       "Klaudiusz",

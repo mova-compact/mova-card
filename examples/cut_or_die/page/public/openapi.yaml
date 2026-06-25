@@ -3,8 +3,8 @@ info:
   title: Cut or Die Barbershop MOVA Card Projection
   version: 1.0.0
   description: >
-    Generated semantic projection from the public MOVA Card for Cut or Die
-    Barbershop. This file describes the public business surface only and does
+    Generated semantic projection from the public MOVA Card for Cut or Die Barbershop.
+    This file describes the public business surface only and does
     not imply that a live HTTP runtime already exists.
 externalDocs:
   description: Public booking page

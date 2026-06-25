@@ -1,4 +1,4 @@
-import type { ActionMode, MovaCard } from "./types.js";
+import type { MovaCard } from "./types.js";
 import type { ClassifiedImage, PhotoRole } from "./reference-assets.js";
 
 export type PageRenderInput = {
@@ -15,13 +15,6 @@ export type PageRenderInput = {
 type PrimaryAction = {
   href: string;
   label: string;
-};
-
-type AiDiscoveryAction = {
-  mode: ActionMode;
-  name: string;
-  type: string;
-  url: string;
 };
 
 function escapeHtml(value: string): string {
@@ -695,61 +688,6 @@ export function renderManifest(card: MovaCard): string {
       display: "standalone",
       background_color: "#0f1416",
       theme_color: "#59d9e8"
-    },
-    null,
-    2
-  );
-}
-
-function getAiDiscoveryActions(card: MovaCard): AiDiscoveryAction[] {
-  const actions: AiDiscoveryAction[] = [];
-
-  for (const [index, action] of card.actions.entries()) {
-    const url = action.urlTemplate ?? action.endpoint ?? null;
-    if (!url) {
-      continue;
-    }
-
-    actions.push({
-      mode: action.mode,
-      name: action.type === "open_purchase_link"
-        ? "open_booksy_booking"
-        : `${action.type}_${index + 1}`,
-      type: action.type,
-      url
-    });
-  }
-
-  return actions;
-}
-
-export function renderAiDiscoveryManifest(card: MovaCard, baseUrl: string): string {
-  const normalizedBaseUrl = baseUrl.replace(/\/$/, "");
-
-  return JSON.stringify(
-    {
-      schema: "mova-ai-discovery",
-      version: "1.0",
-      canonicalUrl: `${normalizedBaseUrl}/`,
-      businessId: card.business.id,
-      businessName: card.business.name,
-      sourceOfTruth: {
-        type: "mova-card",
-        url: `${normalizedBaseUrl}/mova-card.json`,
-        wellKnownUrl: `${normalizedBaseUrl}/.well-known/mova-card.json`
-      },
-      machineReadable: {
-        movaCard: `${normalizedBaseUrl}/mova-card.json`,
-        jsonld: `${normalizedBaseUrl}/jsonld.json`,
-        openapi: `${normalizedBaseUrl}/openapi.yaml`,
-        sitemap: `${normalizedBaseUrl}/sitemap.xml`
-      },
-      actions: getAiDiscoveryActions(card),
-      visibility: {
-        mode: "PUBLIC",
-        allowSearchIndexing: true,
-        allowAICrawlers: true
-      }
     },
     null,
     2

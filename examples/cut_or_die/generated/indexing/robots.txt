@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://cut-or-die.pages.dev/sitemap.xml

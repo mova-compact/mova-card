@@ -1,0 +1,16 @@
+{
+  "input": "examples/cut_or_die/mova-card.json",
+  "html": "examples/cut_or_die/page/public/index.html",
+  "checkedAt": "2026-06-14T07:12:06.440Z",
+  "role": "VERIFY",
+  "summary": {
+    "hasTitle": true,
+    "hasLocality": true,
+    "hasBooksyCta": true,
+    "hasServicesCta": true,
+    "hasMapOrCall": true,
+    "hasTrustSignal": true
+  },
+  "warnings": [],
+  "errors": []
+}

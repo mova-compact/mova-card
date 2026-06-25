@@ -1,0 +1,21 @@
+{
+  "publicDir": "examples/cut_or_die/page/public",
+  "checkedAt": "2026-06-14T07:13:24.047Z",
+  "role": "VERIFY",
+  "summary": {
+    "cssFiles": [
+      "mova-overrides.css",
+      "output.css"
+    ],
+    "jsFiles": [
+      "component-loader.js",
+      "global.js"
+    ],
+    "forbiddenPathCount": 0,
+    "hasGsapCdn": false,
+    "hasLenisCdn": false
+  },
+  "forbiddenPathsFound": [],
+  "warnings": [],
+  "errors": []
+}

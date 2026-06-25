@@ -1,0 +1,12 @@
+{
+  "input": "examples/cut_or_die/mova-card.json",
+  "output": "examples/cut_or_die/generated/ai-discovery.json",
+  "checkedAt": "2026-06-13T07:05:40.842Z",
+  "role": "CREATE",
+  "summary": {
+    "canonicalUrl": "https://cut-or-die.pages.dev/",
+    "actions": 1,
+    "allowSearchIndexing": true,
+    "allowAICrawlers": true
+  }
+}

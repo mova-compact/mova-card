@@ -5,6 +5,21 @@
   "type": "module",
   "packageManager": "pnpm@10.11.1",
   "scripts": {
+    "audit:ai-discovery:cut-or-die": "node packages/card-registry/src/audit-ai-discovery.mjs examples/cut_or_die/mova-card.json examples/cut_or_die/generated/ai-discovery.json examples/cut_or_die/generated/jsonld.json examples/cut_or_die/generated/openapi.yaml --base-url https://cut-or-die.pages.dev/ --report examples/cut_or_die/generated/ai-discovery-audit.json",
+    "audit:gallery:cut-or-die": "node packages/card-registry/src/audit-gallery-block.mjs examples/cut_or_die/page/public/index.html examples/cut_or_die/page/public --report examples/cut_or_die/generated/gallery-audit.json",
+    "audit:faq:cut-or-die": "node packages/card-registry/src/audit-faq-block.mjs examples/cut_or_die/page/public/index.html examples/cut_or_die/generated/jsonld.json --report examples/cut_or_die/generated/faq-audit.json",
+    "audit:indexing:cut-or-die": "node packages/card-registry/src/audit-indexing-pack.mjs examples/cut_or_die/page/public --base-url https://cut-or-die.pages.dev/ --report examples/cut_or_die/generated/indexing-audit.json",
+    "audit:jsonld:cut-or-die": "node packages/card-registry/src/audit-jsonld.mjs examples/cut_or_die/mova-card.json examples/cut_or_die/generated/jsonld.json --report examples/cut_or_die/generated/jsonld-audit.json",
+    "audit:location-booking:cut-or-die": "node packages/card-registry/src/audit-location-booking-block.mjs examples/cut_or_die/mova-card.json examples/cut_or_die/page/public/index.html --report examples/cut_or_die/generated/location-booking-audit.json",
+    "audit:mobile-hero:cut-or-die": "node packages/card-registry/src/audit-mobile-hero.mjs examples/cut_or_die/mova-card.json examples/cut_or_die/page/public/index.html --report examples/cut_or_die/generated/mobile-hero-audit.json",
+    "audit:performance:cut-or-die": "node packages/card-registry/src/audit-mobile-performance.mjs examples/cut_or_die/page/public --report examples/cut_or_die/generated/performance-audit.json",
+    "audit:openapi:cut-or-die": "node packages/card-registry/src/audit-openapi.mjs examples/cut_or_die/mova-card.json examples/cut_or_die/generated/openapi.yaml --report examples/cut_or_die/generated/openapi-audit.json",
+    "audit:sticky-mobile:cut-or-die": "node packages/card-registry/src/audit-sticky-mobile-bar.mjs examples/cut_or_die/mova-card.json examples/cut_or_die/page/public/index.html --report examples/cut_or_die/generated/sticky-mobile-bar-audit.json",
+    "audit:services:cut-or-die": "node packages/card-registry/src/audit-services-section.mjs examples/cut_or_die/mova-card.json examples/cut_or_die/page/public/index.html --report examples/cut_or_die/generated/services-section-audit.json",
+    "audit:template-clean:cut-or-die": "node packages/card-registry/src/audit-template-clean-room.mjs examples/cut_or_die/page/public --report examples/cut_or_die/generated/template-clean-room-audit.json",
+    "audit:team:cut-or-die": "node packages/card-registry/src/audit-team-block.mjs examples/cut_or_die/mova-card.json examples/cut_or_die/page/public/index.html --report examples/cut_or_die/generated/team-block-audit.json",
+    "audit:trust:cut-or-die": "node packages/card-registry/src/audit-trust-block.mjs examples/cut_or_die/mova-card.json examples/cut_or_die/page/public/index.html --report examples/cut_or_die/generated/trust-block-audit.json",
+    "audit:source:cut-or-die": "node packages/card-registry/src/audit-mova-card-source.mjs examples/cut_or_die/mova-card.json --report examples/cut_or_die/generated/mova-card-source-audit.json",
     "build:google-verification": "tsc -p packages/google-verification/tsconfig.json",
     "build:visibility-check": "tsc -p packages/visibility-check/tsconfig.json",
     "build:page-generator": "tsc -p packages/page-generator/tsconfig.json",
@@ -13,13 +28,21 @@
     "check:visibility:cut-or-die": "node packages/visibility-check/dist/check.js",
     "deploy:cut-or-die": "wrangler pages deploy examples/cut_or_die/page/public --project-name cut-or-die",
     "discover:cut-or-die": "node packages/reference-discovery/dist/discover.js --name \"Cut or Die Barbershop\" --category \"barbershop\" --country \"PL\" --city \"Pruszcz Gdański\" --address \"Bajki 13/71, 83-010\" --out references",
+    "generate:ai-discovery:cut-or-die": "node packages/card-registry/src/generate-ai-discovery.mjs examples/cut_or_die/mova-card.json --base-url https://cut-or-die.pages.dev/ --out examples/cut_or_die/generated/ai-discovery.json --report examples/cut_or_die/generated/ai-discovery-report.json",
+    "generate:indexing:cut-or-die": "node packages/card-registry/src/generate-indexing-pack.mjs examples/cut_or_die/mova-card.json --base-url https://cut-or-die.pages.dev/ --out-dir examples/cut_or_die/generated/indexing --report examples/cut_or_die/generated/indexing-pack-report.json",
     "generate:page:cut-or-die": "node packages/page-generator/dist/generate-page.js examples/cut_or_die/mova-card.json references examples/cut_or_die/page/public https://cut-or-die.pages.dev/",
+    "generate:jsonld:cut-or-die": "node packages/card-registry/src/generate-jsonld.mjs examples/cut_or_die/mova-card.json --out examples/cut_or_die/generated/jsonld.json --report examples/cut_or_die/generated/jsonld-report.json",
+    "generate:openapi:cut-or-die": "node packages/card-registry/src/generate-openapi.mjs examples/cut_or_die/mova-card.json --out examples/cut_or_die/generated/openapi.yaml --report examples/cut_or_die/generated/openapi-report.json",
+    "normalize:cut-or-die": "node packages/card-registry/src/normalize-mova-card.mjs examples/cut_or_die/mova-card.json --report examples/cut_or_die/generated/mova-card-normalization-report.json",
+    "validate:schema:cut-or-die": "node packages/card-registry/src/validate-mova-card-schema.mjs examples/cut_or_die/mova-card.json --report examples/cut_or_die/generated/mova-card-schema-report.json",
     "validate:example": "node packages/card-registry/src/validate-example.mjs"
   },
   "devDependencies": {
     "@types/node": "^24.0.1",
     "ajv": "^8.17.1",
     "ajv-formats": "^3.0.1",
+    "chrome-launcher": "^1.2.1",
+    "lighthouse": "^13.4.0",
     "typescript": "^5.8.3"
   }
 }

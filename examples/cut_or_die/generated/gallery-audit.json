@@ -1,0 +1,16 @@
+{
+  "html": "examples/cut_or_die/page/public/index.html",
+  "publicDir": "examples/cut_or_die/page/public",
+  "checkedAt": "2026-06-13T07:40:52.073Z",
+  "role": "VERIFY",
+  "summary": {
+    "hasGalleryBlock": true,
+    "galleryCount": 2,
+    "genericAltCount": 0,
+    "nonLazyLowerImageCount": 0,
+    "oversizedImageCount": 0
+  },
+  "oversizedImages": [],
+  "warnings": [],
+  "errors": []
+}

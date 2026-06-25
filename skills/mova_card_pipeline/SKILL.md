@@ -27,7 +27,7 @@ MOVA Card
     ↓
 Validation
     ↓
-Cloudflare Page
+Business-first Page
     ↓
 Deployment
     ↓
@@ -214,12 +214,12 @@ VERIFY
 
 ## Step 6
 
-Cloudflare Page Generation
+Business-first Page Generation
 
 Skill:
 
 ```text
-skills/business_page_generator/SKILL.md
+skills/business_first_page_generator/SKILL.md
 ```
 
 Input:

@@ -1,0 +1,14 @@
+{
+  "input": "examples/cut_or_die/mova-card.json",
+  "openapi": "examples/cut_or_die/generated/openapi.yaml",
+  "checkedAt": "2026-06-13T07:09:25.137Z",
+  "role": "VERIFY",
+  "summary": {
+    "hasBusinessPath": true,
+    "hasServicesPath": true,
+    "hasDeepLinkPath": true,
+    "honestBookingBoundary": true
+  },
+  "warnings": [],
+  "errors": []
+}

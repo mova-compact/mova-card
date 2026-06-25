@@ -1,0 +1,49 @@
+{
+  "publicDir": "examples/cut_or_die/page/public",
+  "checkedAt": "2026-06-14T07:39:37.824Z",
+  "role": "VERIFY",
+  "summary": {
+    "performance": 0.89,
+    "fcp": "2.0 s",
+    "lcp": "3.0 s",
+    "tbt": "230 ms",
+    "cls": "0",
+    "speedIndex": "2.0 s",
+    "renderBlocking": null,
+    "lazyImages": 5,
+    "externalScriptCount": 0,
+    "fontAsync": true
+  },
+  "topImageFiles": [
+    {
+      "name": "hero_01.jpg",
+      "size": 156343
+    },
+    {
+      "name": "process_01.jpg",
+      "size": 154026
+    },
+    {
+      "name": "atmosphere_01.jpg",
+      "size": 132908
+    },
+    {
+      "name": "detail_03.jpg",
+      "size": 115559
+    },
+    {
+      "name": "detail_01.jpeg",
+      "size": 111189
+    },
+    {
+      "name": "interior_01.jpeg",
+      "size": 107369
+    },
+    {
+      "name": "detail_02.jpeg",
+      "size": 106582
+    }
+  ],
+  "warnings": [],
+  "errors": []
+}

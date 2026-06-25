@@ -1,0 +1,15 @@
+{
+  "html": "examples/cut_or_die/page/public/index.html",
+  "jsonld": "examples/cut_or_die/generated/jsonld.json",
+  "checkedAt": "2026-06-14T07:08:25.355Z",
+  "role": "VERIFY",
+  "summary": {
+    "hasFaqBlock": true,
+    "faqCount": 6,
+    "shortAnswerCount": 6,
+    "hasFaqPage": true,
+    "jsonldFaqCount": 6
+  },
+  "warnings": [],
+  "errors": []
+}

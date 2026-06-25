@@ -1,0 +1,13 @@
+{
+  "input": "examples/cut_or_die/mova-card.json",
+  "jsonld": "examples/cut_or_die/generated/jsonld.json",
+  "checkedAt": "2026-06-13T07:00:21.266Z",
+  "role": "VERIFY",
+  "summary": {
+    "activeServices": 17,
+    "offers": 17,
+    "sameAsCount": 4
+  },
+  "warnings": [],
+  "errors": []
+}

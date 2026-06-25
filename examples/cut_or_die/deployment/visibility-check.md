@@ -33,11 +33,12 @@
 ## Notes
 
 - Stable public URL is now `https://cut-or-die.pages.dev`.
-- AI discovery enhancement is now live without changing MOVA Card business semantics or visual design.
-- Machine-readable discovery now includes both `/ai-discovery.json` and `/.well-known/mova-card.json`.
-- The earlier `https://mova-card-cut-or-die.pages.dev` deployment is now a legacy residual project, not the intended canonical Pages name.
+- The deployed homepage is now the new business-first Cut or Die page built on the OBX donor template with an embedded AI-readable business block.
+- Machine-readable discovery remains live through `/mova-card.json`, `/.well-known/mova-card.json`, `/ai-discovery.json`, `/jsonld.json`, and `/openapi.yaml`.
+- Google Search Console verification file remains reachable at `/google781fd2ac57e4fa5a.html`.
+- Preview deployment returned by Wrangler for the final release in this session: `https://8f1c4665.cut-or-die.pages.dev`.
 
 ## Next recommended step
 
 - Keep this deployment unlinked from external business profiles for now.
-- After repeated crawler fetch confirmation, the next step can be selective external linking and indexing tests, but that is intentionally outside this task.
+- Next product step should focus on refining the generator contract and deciding which donor-template assets/pages should stay part of the long-term business-first skill output.

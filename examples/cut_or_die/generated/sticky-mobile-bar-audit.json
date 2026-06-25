@@ -1,0 +1,14 @@
+{
+  "input": "examples/cut_or_die/mova-card.json",
+  "html": "examples/cut_or_die/page/public/index.html",
+  "checkedAt": "2026-06-13T07:22:19.644Z",
+  "role": "VERIFY",
+  "summary": {
+    "hasBook": true,
+    "hasMap": true,
+    "hasCall": false,
+    "hasBar": true
+  },
+  "warnings": [],
+  "errors": []
+}

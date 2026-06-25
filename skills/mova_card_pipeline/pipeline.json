@@ -73,7 +73,7 @@
       "id": "cloudflare_page_generation",
       "type": "AUTO",
       "status": "implemented",
-      "skill": "skills/business_page_generator/SKILL.md",
+      "skill": "skills/business_first_page_generator/SKILL.md",
       "package": "packages/page-generator",
       "input": [
         "mova-card.json",

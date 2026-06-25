@@ -1,18 +1,25 @@
 import fs from "node:fs";
 import path from "node:path";
-import { copyStaticArtifacts, resetOutputDirectory } from "./copy-static.js";
+import { spawnSync } from "node:child_process";
 import {
-  renderAiDiscoveryManifest,
-  renderIndexHtml,
-  renderManifest,
-  renderRobotsTxt,
-  renderSitemapXml,
-  renderStyles
-} from "./template.js";
+  copyBusinessTemplateSkeleton,
+  copyStaticArtifacts,
+  enforceCleanRoomOutput,
+  preserveGoogleVerificationFiles,
+  resetOutputDirectory,
+  restoreGoogleVerificationFiles
+} from "./copy-static.js";
+import {
+  renderBusinessFirstFooter,
+  renderBusinessFirstIndex,
+  renderBusinessFirstNavbar,
+  renderBusinessFirstOverrides
+} from "./business-first-template.js";
 import { selectReferenceAssets } from "./reference-assets.js";
 import type { MovaCard } from "./types.js";
 
 const DEFAULT_BASE_URL = "https://example.mova.cards";
+const DEFAULT_TEMPLATE_DIR = "шаблон/OBX-Haircut-Salon-template";
 
 function usage(): never {
   console.error(
@@ -31,12 +38,69 @@ function writeTextFile(filePath: string, content: string): void {
   fs.writeFileSync(filePath, content, "utf8");
 }
 
+function sanitizeIndexHtml(content: string): string {
+  return content
+    .replace(/\s*<script src="https:\/\/cdn\.jsdelivr\.net\/npm\/gsap@[^"]+" defer><\/script>/g, "")
+    .replace(/\s*<script src="https:\/\/cdn\.jsdelivr\.net\/npm\/@studio-freight\/lenis@[^"]+" defer><\/script>/g, "")
+    .replace(/\s*<div data-component-src="components\/loader\.html"><\/div>/g, "");
+}
+
+function optimizeOutputImages(outputDir: string): void {
+  const scriptPath = path.resolve(process.cwd(), "packages/page-generator/static/optimize-images.py");
+  const imagesDir = path.join(outputDir, "assets", "images");
+  const result = spawnSync("python", [scriptPath, imagesDir], {
+    stdio: "pipe",
+    encoding: "utf8"
+  });
+
+  if (result.status !== 0) {
+    throw new Error(`Image optimization failed: ${result.stderr || result.stdout || "unknown error"}`);
+  }
+}
+
+function getBrandThemePath(referencesDir: string): string {
+  return path.join(referencesDir, "brand-theme.json");
+}
+
+function readBrandTheme(referencesDir: string): Record<string, string> {
+  const filePath = getBrandThemePath(referencesDir);
+
+  if (!fs.existsSync(filePath)) {
+    return {};
+  }
+
+  return readJsonFile<Record<string, string>>(filePath);
+}
+
+function buildBusinessFirstManifest(card: MovaCard, brandTheme: Record<string, string>): string {
+  return JSON.stringify(
+    {
+      name: card.business.name,
+      short_name: card.business.name,
+      start_url: "/",
+      display: "standalone",
+      background_color: brandTheme.footerBackground ?? "#111317",
+      theme_color: brandTheme.accentText ?? "#0f7b84"
+    },
+    null,
+    2
+  );
+}
+
 function getJsonldPath(movaCardPath: string): string {
   return path.join(path.dirname(movaCardPath), "generated", "jsonld.json");
 }
 
 function getOpenapiPath(movaCardPath: string): string {
   return path.join(path.dirname(movaCardPath), "generated", "openapi.yaml");
+}
+
+function getAiDiscoveryPath(movaCardPath: string): string {
+  return path.join(path.dirname(movaCardPath), "generated", "ai-discovery.json");
+}
+
+function getIndexingDir(movaCardPath: string): string {
+  return path.join(path.dirname(movaCardPath), "generated", "indexing");
 }
 
 function getBaseUrl(card: MovaCard): string {
@@ -64,22 +128,32 @@ function main(): void {
   const outputDir = path.resolve(cwd, outputArg);
   const jsonldPath = getJsonldPath(movaCardPath);
   const openapiPath = getOpenapiPath(movaCardPath);
+  const aiDiscoveryPath = getAiDiscoveryPath(movaCardPath);
+  const indexingDir = getIndexingDir(movaCardPath);
+  const robotsPath = path.join(indexingDir, "robots.txt");
+  const sitemapPath = path.join(indexingDir, "sitemap.xml");
+  const templateDir = path.resolve(cwd, DEFAULT_TEMPLATE_DIR);
 
   const movaCard = readJsonFile<MovaCard>(movaCardPath);
   const jsonld = fs.readFileSync(jsonldPath, "utf8");
+  const brandTheme = readBrandTheme(referencesDir);
   const selectedAssets = selectReferenceAssets(referencesDir);
+  const preservedVerificationFiles = preserveGoogleVerificationFiles(outputDir);
 
   for (const warning of selectedAssets.warnings) {
     console.warn(warning);
   }
 
   resetOutputDirectory(outputDir);
+  copyBusinessTemplateSkeleton(templateDir, outputDir);
 
-  const copiedImages = copyStaticArtifacts({
-    aiDiscoveryManifest: renderAiDiscoveryManifest(movaCard, baseUrlArg ?? getBaseUrl(movaCard)),
+  copyStaticArtifacts({
+    aiDiscoveryPath,
     movaCardPath,
     jsonldPath,
     openapiPath,
+    robotsPath,
+    sitemapPath,
     referencesDir,
     outputDir,
     byRole: selectedAssets.byRole
@@ -87,23 +161,25 @@ function main(): void {
 
   const baseUrl = baseUrlArg ?? getBaseUrl(movaCard);
 
-  writeTextFile(path.join(outputDir, "styles.css"), renderStyles());
+  writeTextFile(path.join(outputDir, "assets", "css", "mova-overrides.css"), renderBusinessFirstOverrides(brandTheme));
+  writeTextFile(path.join(outputDir, "components", "navbar.html"), renderBusinessFirstNavbar(movaCard, brandTheme));
+  writeTextFile(path.join(outputDir, "components", "footer.html"), renderBusinessFirstFooter(movaCard, brandTheme));
   writeTextFile(
     path.join(outputDir, "index.html"),
-    renderIndexHtml({
+    sanitizeIndexHtml(renderBusinessFirstIndex({
       baseUrl,
       byRole: selectedAssets.byRole,
-      copiedImages,
       galleryImages: selectedAssets.galleryImages,
+      brandTheme,
       jsonld,
       movaCard,
-      openapiRelativeUrl: "/openapi.yaml",
       warnings: selectedAssets.warnings
-    })
+    }))
   );
-  writeTextFile(path.join(outputDir, "robots.txt"), renderRobotsTxt(baseUrl));
-  writeTextFile(path.join(outputDir, "sitemap.xml"), renderSitemapXml(baseUrl));
-  writeTextFile(path.join(outputDir, "manifest.json"), renderManifest(movaCard));
+  writeTextFile(path.join(outputDir, "manifest.json"), buildBusinessFirstManifest(movaCard, brandTheme));
+  enforceCleanRoomOutput(outputDir);
+  optimizeOutputImages(outputDir);
+  restoreGoogleVerificationFiles(outputDir, preservedVerificationFiles);
 
   console.log(`Generated page output in ${outputDir}`);
 }

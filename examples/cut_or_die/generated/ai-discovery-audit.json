@@ -1,0 +1,14 @@
+{
+  "input": "examples/cut_or_die/mova-card.json",
+  "manifest": "examples/cut_or_die/generated/ai-discovery.json",
+  "checkedAt": "2026-06-13T07:06:04.673Z",
+  "role": "VERIFY",
+  "summary": {
+    "actions": 1,
+    "hasCanonicalUrl": true,
+    "searchIndexing": true,
+    "aiCrawlers": true
+  },
+  "warnings": [],
+  "errors": []
+}

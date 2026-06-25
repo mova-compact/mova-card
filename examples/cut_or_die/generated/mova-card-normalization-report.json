@@ -1,0 +1,15 @@
+{
+  "input": "examples/cut_or_die/mova-card.json",
+  "normalized": false,
+  "checkedAt": "2026-06-13T06:40:26.493Z",
+  "summary": {
+    "services": 17,
+    "hasRequiredLinks": true,
+    "hasTrustRating": true,
+    "hasExternalBookingAction": true
+  },
+  "warnings": [
+    "trust.verified is false"
+  ],
+  "errors": []
+}
